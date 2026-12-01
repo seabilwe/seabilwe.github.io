@@ -82,8 +82,10 @@
     // Esri World Light Gray Canvas: free to use with attribution, no API key. Native tiles stop at zoom 16; Leaflet scales them beyond.
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
       maxNativeZoom: 16, maxZoom: 19,
-      attribution: 'Basemap &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors · Assets: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors and synthetic · Wards: MDB 2026'
     }).addTo(map);
+    map.attributionControl.setPrefix(false).addAttribution('<details class="sm-credit"' + (matchMedia('(min-width: 900px)').matches ? ' open' : '') + '><summary>Credits</summary><span>' +
+      'Map and analysis: Seabilwe Tilodi · Data: © OpenStreetMap contributors, synthetic assets made for this project, MDB wards 2026 · ' +
+      'Basemap: Esri, HERE, Garmin, © OpenStreetMap contributors</span></details>');
     const wardLayer = L.geoJSON(wards, { interactive: false, style: { color: '#23312F', weight: 1.6, dashArray: '6 5', fill: false } }).addTo(map);
     wards.features.forEach(f => {
       const c = L.geoJSON(f).getBounds().getCenter();

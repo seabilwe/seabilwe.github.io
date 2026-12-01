@@ -35,9 +35,9 @@
   const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     { maxNativeZoom: 17 });
   // credits fold into a small button so they never cover the legend or the scale
-  map.attributionControl.setPrefix(false).addAttribution('<details class="sm-credit"><summary>Credits</summary><span>' +
-    'Analysis: Seabilwe Tilodi · Built-up land: GHSL GHS-BUILT-S R2023A (European Commission JRC) · Boundaries: MDB via geoBoundaries · ' +
-    'Places: © OpenStreetMap contributors · Basemap: Esri, HERE, Garmin, © OpenStreetMap contributors · Imagery: Esri, Maxar, Earthstar Geographics</span></details>');
+  map.attributionControl.setPrefix(false).addAttribution('<details class="sm-credit"' + (matchMedia('(min-width: 900px)').matches ? ' open' : '') + '><summary>Credits</summary><span>' +
+    'Map and analysis: Seabilwe Tilodi · Data: GHSL GHS-BUILT-S R2023A (European Commission JRC), MDB boundaries via geoBoundaries, © OpenStreetMap contributors · ' +
+    'Basemap: Esri, HERE, Garmin, © OpenStreetMap contributors · Imagery: Esri, Maxar, Earthstar Geographics</span></details>');
 
   // A canvas that Leaflet positions like an image overlay
   const CanvasOverlay = L.ImageOverlay.extend({

@@ -2,8 +2,6 @@
 .fl-root .ue-map{background:#ECEDE6}
 .fl-root .maplibregl-canvas{outline:none}
 .fl-root.is-drawing .maplibregl-canvas-container{cursor:crosshair}
-.fl-root .maplibregl-ctrl-attrib{background:rgba(246,247,240,.9);font:12px var(--sans);max-width:calc(100cqw - 150px)}
-.fl-root .maplibregl-ctrl-attrib a{color:var(--water)}
 .fl-root .maplibregl-ctrl-scale{border-color:var(--ink);color:var(--ink);background:rgba(246,247,240,.85);font:11px var(--sans)}
 .fl-root .maplibregl-ctrl-group{border-radius:var(--radius-sm);box-shadow:0 0 0 1px var(--rule)}
 .fl-root .maplibregl-popup-content{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--radius-sm);box-shadow:var(--lift);padding:.6rem .75rem .65rem;font:14px/1.4 var(--sans);color:var(--ink)}

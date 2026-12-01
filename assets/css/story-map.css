@@ -57,7 +57,6 @@
 
 /* Credits: a small fold-out, kept clear of the scale bar on the left */
 .sm-map{container-type:inline-size}
-.story-map .leaflet-control-attribution{max-width:calc(100cqw - 150px);text-align:right;background:rgba(244,239,227,.9);padding:2px 7px;line-height:1.35}
 .sm-credit summary{display:inline-block;cursor:pointer;list-style:none;font-weight:500;color:var(--ink);white-space:nowrap}
 .sm-credit summary::-webkit-details-marker{display:none}
 .sm-credit summary::before{content:"\24D8\00A0"}
@@ -140,6 +139,5 @@
   .leaflet-tooltip.sm-town{font-size:9.5px}
   .leaflet-tooltip.sm-town-minor{font-size:9px}
   .leaflet-tooltip.sm-park{font-size:10.5px}
-  .story-map .leaflet-control-attribution{font-size:9.5px;line-height:1.3;max-width:calc(100cqw - 110px)}
   .story-map .leaflet-popup-content{min-width:0;font-size:.88rem}
 }

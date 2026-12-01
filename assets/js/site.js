@@ -2,6 +2,9 @@
    photo carousel and the Formspree contact form. */
 (function () {
   var here = location.pathname.split("/").pop() || "index.html";
+  // Sub-pages light up their section: models and model collections under Models, map pages under Writing & maps
+  if (/^models?-/.test(here)) here = "models.html";
+  else if (/^map-/.test(here) || here === "maps.html") here = "blogs.html";
   document.querySelectorAll(".nav a").forEach(function (a) {
     if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");

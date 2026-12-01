@@ -574,3 +574,20 @@ footer{border-top:1px solid var(--rule);padding:2.5rem 0 3rem;font-size:1rem;col
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
   .reveal.in{opacity:1;transform:none}
 }
+/* Mobile menu: when it is open, keep the logo and drop the name, and line both up at the top */
+.topbar-row{align-items:flex-start}
+.topbar .lockup{min-height:2.6rem}
+.topbar:has(details[open]) .lockup span{display:none}
+.topbar:has(details[open]) .lockup img{width:42px;height:42px}
+/* Map credits, the same on every interactive map: a "Credits" toggle in the bottom-right corner,
+   open on wide screens, folded on phones, wrapping instead of being cut off */
+.sm-credit summary{display:inline-block;cursor:pointer;list-style:none;font-weight:500;color:var(--ink);white-space:nowrap}
+.sm-credit summary::-webkit-details-marker{display:none}
+.sm-credit summary::before{content:"\24D8\00A0"}
+.sm-credit[open] summary{font-size:0;margin-right:.3rem;vertical-align:top}
+.sm-credit[open] summary::before{content:"\00D7";font-size:13px;line-height:1}
+.sm-credit>span{display:none}
+.sm-credit[open]>span{display:inline}
+.leaflet-container .leaflet-control-attribution,.maplibregl-map .maplibregl-ctrl-attrib{font:12px/1.4 var(--sans);color:var(--ink);background:rgba(246,247,240,.92);padding:3px 8px;border-radius:6px 0 0 0;text-align:right;white-space:normal;max-width:min(62ch,calc(100vw - 150px))}
+.maplibregl-map .maplibregl-ctrl-attrib a,.leaflet-container .leaflet-control-attribution a{color:var(--water)}
+@media (max-width:640px){.leaflet-container .leaflet-control-attribution,.maplibregl-map .maplibregl-ctrl-attrib{font-size:10.5px;max-width:calc(100vw - 140px)}}
