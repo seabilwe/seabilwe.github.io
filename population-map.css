@@ -46,7 +46,4 @@
 }
 .leaflet-tooltip.pop-label::before { display: none; }
 
-.leaflet-container .leaflet-control-attribution {
-  background: rgba(244, 239, 227, 0.85);
-  color: #5a4b3d;
-}
+

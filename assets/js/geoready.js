@@ -35,11 +35,12 @@
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: 'metric' }), 'bottom-right');
-  map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution:
-    'Solar: Global Solar Atlas 2.0 (World Bank Group, Solargis) · Grid limits: NTCSA GCCA 2025 · Land cover: DFFE SANLC 2022 · Protected areas: WDPA · ' +
-    'REDZ: DFFE/CSIR · Terrain: Copernicus DEM · Substations: © OpenStreetMap contributors · Basemap: Esri' }), 'bottom-right');
+  // MapLibre's attribution control strips <details>, so the credits use a small control of our own, styled like it
+  map.addControl(new (class { constructor(h) { this.h = h; } onAdd() { const d = document.createElement('div'); d.className = 'maplibregl-ctrl maplibregl-ctrl-attrib'; d.innerHTML = this.h; return d; } onRemove() {} })(
+    '<details class="sm-credit"' + (matchMedia('(min-width: 900px)').matches ? ' open' : '') + '><summary>Credits</summary><span>Map and analysis: Seabilwe Tilodi · ' +
+    'Data: Global Solar Atlas 2.0 (World Bank Group, Solargis), NTCSA GCCA 2025, DFFE SANLC 2022, WDPA, DFFE/CSIR REDZ, Copernicus DEM, © OpenStreetMap contributors · ' +
+    'Basemap: Esri, HERE, Garmin</span></details>'), 'bottom-right');
   const mapEl = $('.gr-map');
-  map.once('load', () => { const a = mapEl.querySelector('.maplibregl-ctrl-attrib'); if (a) a.classList.remove('maplibregl-compact-show'); });
   mapEl.addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey) map.scrollZoom.enable(); }, { passive: true });
   mapEl.addEventListener('mouseleave', () => map.scrollZoom.disable());
 

@@ -38,12 +38,11 @@
     minZoom: 1,
     maxNativeZoom: 6,   // tiles were made to zoom 6; Leaflet enlarges them beyond that
     maxZoom: 8,
-    noWrap: true,
-    attribution:
-      'Population: <a href="https://human-settlement.emergency.copernicus.eu/">GHS-POP R2023A</a>, EC JRC' +
-      ' · Base: <a href="https://www.naturalearthdata.com/">Natural Earth</a>' +
-      ' · Map: Seabilwe Tilodi'
+    noWrap: true
   }).addTo(map);
+  map.attributionControl.setPrefix(false).addAttribution('<details class="sm-credit"' + (matchMedia('(min-width: 900px)').matches ? ' open' : '') + '><summary>Credits</summary><span>' +
+    'Map and analysis: Seabilwe Tilodi · Data: <a href="https://human-settlement.emergency.copernicus.eu/">GHS-POP R2023A</a> (European Commission JRC), ' +
+    '<a href="https://www.naturalearthdata.com/">Natural Earth</a></span></details>');
 
   // Megacities as interactive points, sized by population.
   const fmt = new Intl.NumberFormat('en-ZA');
