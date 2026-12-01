@@ -29,7 +29,6 @@
 .ue-err{position:absolute;inset:auto 1rem 1rem 1rem;z-index:600;background:var(--sand);padding:.6rem .8rem;border-radius:var(--radius-sm)}
 .leaflet-tooltip.sm-town.ue-city{font-weight:700;font-size:12.5px}
 .ue-map{container-type:inline-size}
-.ue-mapcard .leaflet-control-attribution{max-width:calc(100cqw - 120px);text-align:right;background:rgba(246,247,240,.9);padding:2px 7px}
 
 /* swipe handle */
 .ue-swipe{display:none;position:absolute;top:0;bottom:0;left:50%;width:0;z-index:520;cursor:ew-resize;touch-action:none}

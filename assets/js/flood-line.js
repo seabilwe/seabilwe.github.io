@@ -56,10 +56,11 @@
   map.scrollZoom.disable();
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-left');
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: 'metric' }), 'bottom-left');
-  map.addControl(new maplibregl.AttributionControl({ compact: false, customAttribution:
-    '<details class="sm-credit"><summary>Credits</summary><span>Terrain: FABDEM v1-2 (University of Bristol) · River model: JRC GloFAS flood hazard v2.1 · ' +
-    'Built-up land: GHSL R2023A · Buildings: Overture Maps (Google, Microsoft, OpenStreetMap) · Facilities and places: © OpenStreetMap contributors · ' +
-    'Basemap: Esri, HERE, Garmin · Imagery: Esri, Maxar, Earthstar Geographics</span></details>' }), 'bottom-right');
+  // MapLibre's attribution control strips <details>, so the credits use a small control of our own, styled like it
+  map.addControl(new (class { constructor(h) { this.h = h; } onAdd() { const d = document.createElement('div'); d.className = 'maplibregl-ctrl maplibregl-ctrl-attrib'; d.innerHTML = this.h; return d; } onRemove() {} })(
+    '<details class="sm-credit"' + (matchMedia('(min-width: 900px)').matches ? ' open' : '') + '><summary>Credits</summary><span>Map and analysis: Seabilwe Tilodi · ' +
+    'Data: FABDEM v1-2 (University of Bristol), JRC GloFAS flood hazard v2.1, GHSL R2023A, Overture Maps (Google, Microsoft, OpenStreetMap), MDB wards 2020, © OpenStreetMap contributors · ' +
+    'Basemap: Esri, HERE, Garmin · Imagery: Esri, Maxar, Earthstar Geographics</span></details>'), 'bottom-right');
   $('.fl-map').addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey) { map.scrollZoom.enable(); } }, { passive: true });
   $('.fl-map').addEventListener('mouseleave', () => map.scrollZoom.disable());
   $('.fl-map').addEventListener('click', () => map.scrollZoom.enable());
