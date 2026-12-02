@@ -7,10 +7,10 @@
  *                                      filter: "POP_MAX" >= 5000000 OR "NAME" = 'Johannesburg'
  *
  * In the page:
- *   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+ *   <link rel="stylesheet" href="assets/vendor/leaflet-1.9.4/leaflet.css">
  *   <link rel="stylesheet" href="population-map.css">
  *   <div id="population-map"></div>
- *   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+ *   <script src="assets/vendor/leaflet-1.9.4/leaflet.js"></script>
  *   <script src="population-map.js"></script>
  */
 
