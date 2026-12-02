@@ -227,7 +227,7 @@
         `<dt>Years with water all year</dt><dd>${Math.round(p.yf * 100)}%</dd>` +
         `<dt>Nearest mine</dt><dd>${n0(p.mk)} km</dd></dl>`;
     });
-    on('field-dot', p => `<h4>${esc(p.n)}</h4><p class="pp-pop-sub">Field reading, 16 April 2018</p>` +
+    on('field-dot', p => `<h4>${esc(p.n)}</h4><p class="pp-pop-sub">Field reading, 15–16 April 2018</p>` +
       `<dl><dt>Conductivity</dt><dd>${n0(p.ec)} µS/cm</dd><dt>pH</dt><dd>${p.ph}</dd><dt>Water temperature</dt><dd>${p.t} °C</dd>` +
       `<dt>Total dissolved solids</dt><dd>${n0(p.tds)} mg/L</dd></dl>`);
     on('power-dot', p => `<h4>${esc(p.n)}</h4><p class="pp-pop-sub">Coal-fired power station</p>` +
