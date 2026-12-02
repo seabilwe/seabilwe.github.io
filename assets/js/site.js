@@ -1,7 +1,8 @@
 /* Shared behaviour for every page: current-page nav, footer year,
    photo carousel and the Formspree contact form. */
 (function () {
-  var here = location.pathname.split("/").pop() || "index.html";
+  var page = location.pathname.split("/").pop() || "index.html";
+  var here = page;
   // Sub-pages light up their section: models and model collections under Models, map pages under Writing & maps
   if (/^models?-/.test(here)) here = "models.html";
   else if (/^map-/.test(here) || here === "maps.html") here = "blogs.html";
@@ -12,6 +13,49 @@
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });
+
+  /* Email: kept out of the HTML so address-harvesting bots that read the
+     page source do not find it. Links fall back to the contact page. */
+  var mail = ["moc.liamg", "idolitewlibaes"].map(function (p) {
+    return p.split("").reverse().join("");
+  }).reverse().join("@");
+  document.querySelectorAll("[data-mail]").forEach(function (a) {
+    a.href = "mailto:" + mail;
+    if (a.getAttribute("data-mail") === "text") a.textContent = mail;
+  });
+
+  /* "Credit this work" box on map and model pages, built from the page's
+     citation_* meta tags so the wording is the same everywhere. */
+  var ct = document.querySelector('meta[name="citation_title"]');
+  var foot = document.querySelector("main footer");
+  if (ct && foot) {
+    var kind = (document.querySelector('meta[name="dc.type"]') || {}).content || "Map";
+    var year = (document.querySelector('meta[name="citation_publication_date"]') || {}).content || "2026";
+    var url = "https://seabilwe.github.io/" + page;
+    var cite = "Tilodi, S.P.L. (" + year + "). " + ct.content + " [" + kind + "]. " + url;
+    var box = document.createElement("section");
+    box.className = "cite";
+    box.setAttribute("aria-labelledby", "cite-h");
+    var soft = kind === "Software";
+    box.innerHTML =
+      '<h2 id="cite-h">Credit this work</h2>' +
+      (soft
+        ? "<p>The code is open source: keep its licence and copyright notice when you use or adapt it, and cite it in reports, papers and presentations:</p>"
+        : "<p>You are welcome to share and reference this " + kind.toLowerCase() +
+          " for non-commercial use, with credit. Please use this citation and link back to this page:</p>") +
+      '<p class="cite-text"></p>' +
+      '<p class="cite-actions"><button type="button" class="btn btn-line cite-copy">Copy citation</button> ' +
+      '<a href="license.html">Usage and licence</a></p>' +
+      (soft ? "" : "<p class=\"cite-note\">Republishing the maps, commercial use, or adapting the work for a client needs my permission first. " +
+      '<a href="contact.html">Ask here</a>.</p>');
+    box.querySelector(".cite-text").textContent = cite;
+    foot.parentNode.insertBefore(box, foot);
+    box.querySelector(".cite-copy").addEventListener("click", function (e) {
+      var b = e.currentTarget, done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy citation"; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(cite).then(done, function () {});
+      else { var r = document.createRange(); r.selectNodeContents(box.querySelector(".cite-text")); getSelection().removeAllRanges(); getSelection().addRange(r); }
+    });
+  }
 
   /* Carousel: native scroll-snap (swipe on phones), buttons and arrow keys */
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -111,7 +155,7 @@
         })
         .catch(function () {
           status.className = "form-status is-error";
-          status.innerHTML = 'Something went wrong. Please try again, or email <a href="mailto:seabilwetilodi@gmail.com">seabilwetilodi@gmail.com</a>.';
+          status.innerHTML = 'Something went wrong. Please try again, or email <a href="mailto:' + mail + '">' + mail + '</a>.';
         })
         .finally(function () { status.hidden = false; btn.disabled = false; btn.textContent = "Send message"; status.focus(); });
     });
