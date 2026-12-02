@@ -1,2 +1,0 @@
-pmtiles 4.5.0 (https://github.com/protomaps/PMTiles), BSD-3-Clause licence, Copyright Protomaps LLC.
-Copied unchanged from the npm package so the site does not load code from a third-party CDN.
