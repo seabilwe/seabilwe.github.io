@@ -591,3 +591,11 @@ footer{border-top:1px solid var(--rule);padding:2.5rem 0 3rem;font-size:1rem;col
 .leaflet-container .leaflet-control-attribution,.maplibregl-map .maplibregl-ctrl-attrib{font:12px/1.4 var(--sans);color:var(--ink);background:rgba(246,247,240,.92);padding:3px 8px;border-radius:6px 0 0 0;text-align:right;white-space:normal;max-width:min(62ch,calc(100vw - 150px))}
 .maplibregl-map .maplibregl-ctrl-attrib a,.leaflet-container .leaflet-control-attribution a{color:var(--water)}
 @media (max-width:640px){.leaflet-container .leaflet-control-attribution,.maplibregl-map .maplibregl-ctrl-attrib{font-size:10.5px;max-width:calc(100vw - 140px)}}
+
+/* Credit this work */
+.cite{margin:3.5rem 0 0;padding:1.4rem 1.5rem;border:1px solid var(--rule);border-left:4px solid var(--accent, #B07F26);border-radius:12px;background:rgba(255,255,255,.55)}
+.cite h2{font-size:1.35rem;margin:0 0 .5rem}
+.cite p{margin:.4rem 0;max-width:72ch}
+.cite-text{font-family:"Alegreya Sans",system-ui,sans-serif;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:.7rem .9rem;overflow-wrap:anywhere;user-select:all}
+.cite-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.cite-note{color:var(--ink-soft);font-size:.95rem}

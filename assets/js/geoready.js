@@ -209,7 +209,9 @@
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
   const csvCell = v => v == null ? '' : /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
-  const toCsv = rows => rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+  // First line credits the source; most tools skip it with a "comment character" of #.
+  const CITE = '# Source: Tilodi, S.P.L. (2026). GeoReady: solar investment readiness, Northern Cape [Model]. https://seabilwe.github.io/model-geoready.html. Free to use with this credit; terms: https://seabilwe.github.io/license.html';
+  const toCsv = rows => CITE + '\r\n' + rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
   function zoneRows(feats) {
     const k = KEY[scen];
     const head = ['zone_id', 'scenario', 'readiness', 'connectable_mw', 'technical_mw', 'eligible_km2', 'pvout_kwh_per_kwp', 'lcoe_low_r_per_mwh', 'lcoe_base_r_per_mwh',
@@ -247,7 +249,7 @@
       });
       g.fillStyle = '#4E5C58'; g.font = `${12.5 * dpr}px "Alegreya Sans", system-ui, sans-serif`;
       const lines = [];
-      [`Seabilwe Tilodi, GeoReady ${D.model_version} (preview), run ${RUN}. A screening, not a permit, feasibility study or connection offer.`,
+      [`Map and analysis: Seabilwe Tilodi, seabilwe.github.io. GeoReady ${D.model_version} (preview), run ${RUN}. A screening, not a permit, feasibility study or connection offer.`,
        'Sources: Global Solar Atlas 2.0 (World Bank Group, Solargis), NTCSA GCCA 2025, DFFE SANLC 2022, WDPA, DFFE/CSIR REDZ, Copernicus DEM, © OpenStreetMap contributors, basemap Esri.']
         .forEach(t => { let line = ''; t.split(' ').forEach(w => { const tryL = line ? line + ' ' + w : w; if (g.measureText(tryL).width > c.width - 2 * pad) { lines.push(line); line = w; } else line = tryL; }); lines.push(line); });
       lines.slice(0, 4).forEach((l, i) => g.fillText(l, pad, y + (40 + 17 * i) * dpr));
