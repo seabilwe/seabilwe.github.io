@@ -195,3 +195,9 @@
 .gr-mapbox:has(.gr-drawer:not([hidden])) .maplibregl-ctrl-top-right{right:384px}
 @media (max-width:640px){.gr-mapbox:has(.gr-drawer:not([hidden])) .maplibregl-ctrl-top-right{right:0}}
 .gr-mapbox .maplibregl-ctrl-bottom-right{z-index:5}
+
+/* Site screening page */
+.ss-fig{margin:1.8rem 0 0}
+.ss-fig img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:12px;background:#fff}
+.ss-fig figcaption{color:var(--ink-soft);font-size:.95rem;margin-top:.6rem}
+.gr-step + .gr-step .gr-cols, .gr-step .gr-cols{margin:2rem 0}
