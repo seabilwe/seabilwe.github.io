@@ -258,16 +258,24 @@
     if (map.getLayer('growth')) map.setFilter('growth', ['<=', ['get', 'e'], yi + 1]);
     if (!quiet) { stats(); chart(); detail(); legend(); }
   }
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span class="vh">Play</span>';
+  const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg><span class="vh">Pause</span>';
   function play() {
     if (timer) return stop();
     $('.fl-play').setAttribute('aria-pressed', 'true');
+    $('.fl-play').innerHTML = PAUSE;
     if (mode === 'growth' && yi === 9) setYear(0);
+    if (mode === 'events' && ev >= D.events.length - 1) setEvent(0);
     timer = setInterval(() => {
       if (mode === 'growth') { if (yi >= 9) return stop(); setYear(yi + 1); }
       else { if (ev >= D.events.length - 1) return stop(); setEvent(ev + 1); }
     }, mode === 'growth' ? 1100 : 2600);
   }
-  function stop() { clearInterval(timer); timer = null; $('.fl-play') && $('.fl-play').setAttribute('aria-pressed', 'false'); }
+  function stop() {
+    clearInterval(timer); timer = null;
+    const b = $('.fl-play');
+    if (b) { b.setAttribute('aria-pressed', 'false'); b.innerHTML = PLAY; }
+  }
 
   // ---------------------------------------------------------------- municipality focus
   function bboxOf(g) {
