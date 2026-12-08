@@ -4,8 +4,12 @@ import { REDIRECTS } from '../redirects';
 import { SITE_URL } from '../site';
 
 export function getStaticPaths() {
-  // index.html is the home page itself, so it needs no forwarding page.
-  return Object.keys(REDIRECTS).filter((k) => k !== 'index').map((old) => ({ params: { old } }));
+  // No file for index.html (it is the home page), nor for an old name that is now
+  // a folder (about.html vs /about/): GitHub Pages can serve the .html file for
+  // /about/, which would loop. Those old links are forwarded by the 404 page.
+  return Object.keys(REDIRECTS)
+    .filter((k) => k !== 'index' && REDIRECTS[k] !== `/${k}/`)
+    .map((old) => ({ params: { old } }));
 }
 
 export const GET: APIRoute = ({ params }) => {
