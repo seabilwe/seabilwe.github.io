@@ -1,4 +1,5 @@
 /* Equal Earth world map (EPSG:8857), drawn from local outlines. No tiles, no API key.
+   Journey arcs run from home (the first pin) to every other place.
    The projection is fixed: zooming scales the finished projection, so shapes and
    areas stay true to Equal Earth at every zoom level. */
 (function () {
@@ -38,7 +39,29 @@
   window.WORLD_EE.forEach(function (c) {
     svg += '<path class="map-land' + (on.indexOf(c.n) > -1 ? ' on' : '') + '" d="' + c.d + '"><title>' + esc(c.n) + '</title></path>';
   });
-  svg += '</svg>';
+  /* Journey arcs: a curved line from home (the first pin, Johannesburg) to every
+     other place, bowed away from the equator so routes read as flight paths. */
+  var arcsSvg = '';
+  if (pins.length > 1) {
+    var h0 = ee(pins[0][2], pins[0][3]);
+    var order = pins.slice(1).map(function (p, n) {
+      var q = ee(p[2], p[3]);
+      return { n: n + 1, q: q, d: Math.hypot(q[0] - h0[0], q[1] - h0[1]) };
+    }).sort(function (a, b) { return a.d - b.d; });
+    arcsSvg = '<g class="map-arcs">';
+    order.forEach(function (a, rank) {
+      var x1 = h0[0], y1 = h0[1], x2 = a.q[0], y2 = a.q[1];
+      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1;
+      var nx = -dy / (a.d || 1), ny = dx / (a.d || 1);
+      if (ny > 0) { nx = -nx; ny = -ny; }          // bow north on the map
+      var bow = a.d * 0.22;
+      arcsSvg += '<path class="map-arc" data-pin="' + a.n + '" pathLength="1" style="transition-delay:' + (rank * 0.12).toFixed(2) + 's" d="M'
+        + Math.round(x1) + ' ' + Math.round(y1) + 'Q' + Math.round(mx + nx * bow) + ' ' + Math.round(my + ny * bow) + ' '
+        + Math.round(x2) + ' ' + Math.round(y2) + '"/>';
+    });
+    arcsSvg += '</g>';
+  }
+  svg += arcsSvg + '</svg>';
 
   el.style.aspectRatio = Math.round(2 * W) + ' / ' + Math.round(2 * H);
   el.innerHTML = '<div class="map-stage">' + svg + '</div>';
@@ -53,7 +76,7 @@
     var x = (q[0] + W) / (2 * W) * 100, y = (q[1] + H) / (2 * H) * 100;
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'map-pin';
+    b.className = 'map-pin' + (pins.indexOf(p) === 0 ? ' home' : '');
     b.setAttribute('aria-label', p[0] + '. ' + p[1]);
     var o = { el: b, x: x, y: y, p: p };
     function show() { open = o; paintTip(); }
@@ -67,9 +90,16 @@
   });
 
   var open = null;
-  function hide() { open = null; tip.classList.remove('show'); }
+  function hot(o) {
+    el.querySelectorAll('.map-arc.hot').forEach(function (a) { a.classList.remove('hot'); });
+    if (!o) return;
+    var n = pins.indexOf(o.p), a = el.querySelector('.map-arc[data-pin="' + n + '"]');
+    if (a) { a.classList.add('hot'); a.parentNode.appendChild(a); }
+  }
+  function hide() { open = null; tip.classList.remove('show'); hot(null); }
   function paintTip() {
     if (!open) return;
+    hot(open);
     tip.innerHTML = '<b>' + esc(open.p[0]) + '</b>' + esc(open.p[1]);
     var w = el.clientWidth, h = el.clientHeight;
     var px = tx + open.x / 100 * w * k, py = ty + open.y / 100 * h * k;
@@ -175,6 +205,15 @@
     var r = el.getBoundingClientRect();
     zoomAt(e.clientX - r.left, e.clientY - r.top, 1.8);
   });
+
+  /* Draw the arcs out from home the first time the map scrolls into view. */
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.classList.add('arcs-wait');
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { el.classList.add('arcs-in'); io.disconnect(); }
+    }, { threshold: 0.35 });
+    io.observe(el);
+  }
 
   window.addEventListener('resize', apply);
   document.addEventListener('click', function () { if (!moved) hide(); });
