@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { REDIRECTS } from '../redirects';
 ---
 <Base nav="" title="Page not found, Seabilwe Tilodi">
   <header class="page-head">
@@ -7,4 +8,9 @@ import Base from '../layouts/Base.astro';
     <p class="lede">The site was reorganised in December 2026, so an old link may point somewhere that no longer exists.</p>
     <div class="actions"><a class="btn btn-solid" href="/lab/">Spatial Lab</a><a class="btn btn-line" href="/gallery/">Map Gallery</a><a class="btn btn-line" href="/">Home</a></div>
   </header>
+  <script is:inline slot="head" define:vars={{ map: REDIRECTS }}>
+    // Old addresses without their own forwarding file (about.html, work.html, contact.html) land here.
+    var m = location.pathname.match(/^\/([\w-]+)\.html$/);
+    if (m && map[m[1]]) location.replace(map[m[1]] + (map[m[1]].indexOf('#') < 0 ? location.hash : ''));
+  </script>
 </Base>
