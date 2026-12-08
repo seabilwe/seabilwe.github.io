@@ -16,6 +16,8 @@ map-population.html   Interactive "Where the World Lives, 2025" map
 map-who-holds-the-tap.html  "Who Holds the Tap?" Africa shared-rivers map series
 map-re-site-za.html   "RE-SITE ZA" Northern Cape solar suitability map series
 map-zimbabwe-national-parks.html  Zoomable Zimbabwe national parks map
+map-frost-watch-za.html  "FROST-WATCH ZA" Free State winter frost story map (MSc re-run)
+assets/js/frost-watch.js, assets/css/frost-watch.css  Its story, charts and pixel read-outs; data in assets/maps/frost-watch-za/
 assets/js/story-map.js, assets/css/story-map.css  Interactive theme viewer, zoomable map and sheet carousel
 assets/maps/          Web layers for the interactive maps (theme images, click data, GeoJSON)
 maps.html             Redirects to the maps gallery on blogs.html
