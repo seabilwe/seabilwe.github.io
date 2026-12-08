@@ -1,0 +1,30 @@
+---
+// Map Gallery: map series and standalone maps, then the maps from Spatial Lab projects.
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { PROJECTS } from '../../site';
+
+const own = PROJECTS.filter((p) => p.section === 'gallery');
+const fromLab = PROJECTS.filter((p) => p.section === 'lab' && p.inGallery);
+---
+<Base nav="gallery" title="Map Gallery, Seabilwe Tilodi" description="Maps and map series by Seabilwe Tilodi: the #30DayMapChallenge folder, cartography and the maps behind her Spatial Lab projects.">
+  <header class="page-head">
+    <h1>Map Gallery</h1>
+    <p class="lede">Map series and cartography, plus the maps from my Spatial Lab projects. Open a map to zoom in, page through the sheets or download them.</p>
+  </header>
+  <section aria-labelledby="series-h">
+    <div class="head"><div><h2 id="series-h">Map series and cartography</h2></div></div>
+    <ul class="map-cards">
+      {own.map((p) => <ProjectCard p={p} />)}
+    </ul>
+  </section>
+  <section aria-labelledby="labmaps-h">
+    <div class="head">
+      <div><h2 id="labmaps-h">Maps from the Spatial Lab</h2><p>Each opens on its project page, with the method and data behind the maps.</p></div>
+      <a href="/lab/">All Lab projects</a>
+    </div>
+    <ul class="map-cards">
+      {fromLab.map((p) => <ProjectCard p={p} showArea />)}
+    </ul>
+  </section>
+</Base>

@@ -1,0 +1,12 @@
+---
+// Map series and standalone maps in the Map Gallery.
+import Base from '../../layouts/Base.astro';
+import { body, hasBody, fillBreadcrumb, breadcrumbHtml, PROJECTS } from '../../site';
+
+export function getStaticPaths() {
+  return PROJECTS.filter((p) => p.section === 'gallery' && hasBody(`gallery/${p.slug}`)).map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const b = body(`gallery/${p.slug}`);
+---
+<Base nav="gallery" head={b.head} body={fillBreadcrumb(b.body, breadcrumbHtml(p))} tail={b.tail} />

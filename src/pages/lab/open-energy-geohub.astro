@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import { body, fillBreadcrumb } from '../../site';
+const b = body('lab/open-energy-geohub');
+const crumb = '<a href="/lab/">Spatial Lab</a> / <a href="/lab/?area=energy">Energy and infrastructure</a>';
+---
+<Base nav="lab" head={b.head} body={fillBreadcrumb(b.body, crumb)} tail={b.tail} />

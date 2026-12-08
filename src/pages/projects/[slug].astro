@@ -1,0 +1,13 @@
+---
+// Every Spatial Lab project with its own page. The page HTML lives in
+// src/bodies/projects/<slug>.*.html; the catalogue record in src/content/projects/<slug>.md.
+import Base from '../../layouts/Base.astro';
+import { body, hasBody, fillBreadcrumb, breadcrumbHtml, PROJECTS } from '../../site';
+
+export function getStaticPaths() {
+  return PROJECTS.filter((p) => p.section === 'lab' && hasBody(`projects/${p.slug}`)).map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const b = body(`projects/${p.slug}`);
+---
+<Base nav="lab" head={b.head} body={fillBreadcrumb(b.body, breadcrumbHtml(p))} tail={b.tail} />

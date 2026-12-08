@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import { body } from '../site';
+const b = body('work');
+---
+<Base nav="work" head={b.head} body={b.body} tail={b.tail} />

@@ -1,0 +1,124 @@
+// Everything shared across pages lives here: the menu, the footer,
+// the project catalogue and the ported page bodies.
+
+export const SITE_URL = 'https://seabilwe.github.io';
+export const CSS_VERSION = '20261208b';
+
+export type NavKey = 'home' | 'about' | 'work' | 'lab' | 'gallery' | 'writing' | 'contact' | '';
+
+export const NAV: { key: NavKey; label: string; href: string }[] = [
+  { key: 'home', label: 'Home', href: '/' },
+  { key: 'about', label: 'About', href: '/about/' },
+  { key: 'work', label: 'Work', href: '/work/' },
+  { key: 'lab', label: 'Spatial Lab', href: '/lab/' },
+  { key: 'gallery', label: 'Map Gallery', href: '/gallery/' },
+  { key: 'writing', label: 'Writing & talks', href: '/writing/' },
+  { key: 'contact', label: 'Contact', href: '/contact/' },
+];
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+export function footerHtml(): string {
+  const links = NAV.map((n) => `<a href="${n.href}">${esc(n.label)}</a>`).join('') + '<a href="/usage/">Usage</a>';
+  return `<footer>
+        <div class="foot">
+          <p>&copy; <span data-year>2026</span> Seabilwe P.L. Tilodi<br><a href="/contact/" data-mail="text">Email me</a></p>
+          <nav aria-label="Footer">${links}</nav>
+        </div>
+      </footer>`;
+}
+
+// ---------------------------------------------------------------- catalogue
+
+export const AREAS = [
+  { key: 'energy', label: 'Energy and infrastructure' },
+  { key: 'water', label: 'Water and climate' },
+  { key: 'conservation', label: 'Conservation and land' },
+  { key: 'urban', label: 'Urban and population' },
+  { key: 'data', label: 'Data engineering and automation' },
+] as const;
+
+export const TYPES: Record<string, string> = {
+  model: 'Model',
+  analysis: 'Analysis',
+  app: 'Interactive app',
+  story: 'Story map',
+  tool: 'Tool',
+  database: 'Database',
+  series: 'Map series',
+  map: 'Map',
+};
+
+export const COLLECTIONS: Record<string, { title: string; href: string }> = {
+  'open-energy-geohub': { title: 'Open Energy GeoHub', href: '/lab/open-energy-geohub/' },
+};
+
+export interface Project {
+  slug: string;
+  title: string;
+  subtitle?: string;
+  section: 'lab' | 'gallery';
+  area?: string;
+  type: string;
+  status: 'live' | 'preview' | 'development';
+  topic: string;
+  summary: string;
+  thumb?: string;
+  alt?: string;
+  href: string;
+  cta?: string;
+  order: number;
+  featured?: boolean;
+  inGallery?: boolean;
+  collection?: string;
+  repo?: string;
+}
+
+const REQUIRED = ['title', 'section', 'type', 'status', 'topic', 'summary', 'href', 'order'] as const;
+
+const files = import.meta.glob('./content/projects/*.md', { eager: true }) as Record<string, { frontmatter: Omit<Project, 'slug'> }>;
+
+export const PROJECTS: Project[] = Object.entries(files)
+  .map(([path, mod]) => {
+    const slug = path.split('/').pop()!.replace(/\.md$/, '');
+    const p = { slug, ...mod.frontmatter } as Project;
+    for (const k of REQUIRED) if (p[k] === undefined || p[k] === '') throw new Error(`${slug}.md is missing "${k}"`);
+    if (p.section === 'lab' && !AREAS.some((a) => a.key === p.area)) throw new Error(`${slug}.md has an unknown area "${p.area}"`);
+    if (!TYPES[p.type]) throw new Error(`${slug}.md has an unknown type "${p.type}"`);
+    if (p.collection && !COLLECTIONS[p.collection]) throw new Error(`${slug}.md has an unknown collection "${p.collection}"`);
+    return p;
+  })
+  .sort((a, b) => a.order - b.order);
+
+export const areaLabel = (key?: string) => AREAS.find((a) => a.key === key)?.label ?? '';
+
+export function breadcrumbHtml(p: Project): string {
+  if (p.section === 'gallery') return '<a href="/gallery/">Map Gallery</a>';
+  let html = `<a href="/lab/">Spatial Lab</a> / <a href="/lab/?area=${p.area}">${esc(areaLabel(p.area))}</a>`;
+  if (p.collection) html += ` / <a href="${COLLECTIONS[p.collection].href}">${esc(COLLECTIONS[p.collection].title)}</a>`;
+  return html;
+}
+
+export function fillBreadcrumb(body: string, crumb: string): string {
+  return body.replace(/<!--BREADCRUMB:([\w-]+)-->/, (_m, cls) => `<p class="${cls}">${crumb}</p>`);
+}
+
+// ---------------------------------------------------------------- page bodies
+// Pages ported from the old flat site keep their HTML in src/bodies/<route>.{head,body,tail}.html
+
+const raw = import.meta.glob('./bodies/**/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+export interface Body { head: string; body: string; tail: string }
+
+export function body(route: string): Body {
+  const get = (part: string) => {
+    const v = raw[`./bodies/${route}.${part}.html`];
+    if (v === undefined) throw new Error(`No ${part} for ${route}`);
+    return v;
+  };
+  return { head: get('head'), body: get('body'), tail: get('tail') };
+}
+
+export function hasBody(route: string): boolean {
+  return `./bodies/${route}.body.html` in raw;
+}
