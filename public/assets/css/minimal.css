@@ -1,0 +1,86 @@
+/* Minimal finish, loaded after every other stylesheet (src/layouts/Base.astro).
+   Cards, tiles, panels and map frames: no outline, a soft shadow instead.
+   Outlined buttons and chips: a light see-through fill in the Survey Sheet palette.
+   Structural lines (page dividers, table rows, form fields, timelines) are kept. */
+
+:root{
+  --soft:rgba(35,49,47,.07);        /* light fill for chips and secondary buttons */
+  --soft-hover:rgba(35,49,47,.13);
+  --float:rgba(246,247,240,.94);    /* panels floating over a map */
+}
+
+/* ---------- cards, tiles, panels, map frames: shadow, no outline ---------- */
+.sheet,.map-panel,.map-tip,.map-card,.case-card,.talk-card,.case-dialog,.meter,.soon,.cite-text,
+.subject-card,.lab-collection,.globe-label,.table-wrap,
+.ue-card,.ue-area,.ue-tile,.ue-from,.ue-cards .ue-tools li,
+.sm-body,.zoom-map,.ss-card,
+.gr-howto a,.gr-scen-row,.gr-mapframe,
+.pp-card,
+.slip,
+.cm-player,
+.fl-exag-box,
+.fw-readout,
+.ga-body,.ga-kpis li,.ga-card,.ga-erd,.ga-schemas li,
+#population-map{border-color:transparent;box-shadow:var(--lift)}
+.lab-collection{box-shadow:none}
+.cite{border-color:transparent;border-left-color:var(--accent,#B07F26);box-shadow:var(--lift)}
+.cm-note{border-color:transparent;border-left-color:#C2566A}
+.ga-notice{border-color:transparent;background:var(--sand)}
+
+/* images inside cards lose their frame; standalone figures get a light shadow */
+.map-card-thumb,.sheet-inner,.soon-inner,.ss-card img,.ss-box-img img,.ue-thumb{border-color:transparent}
+.map-sheet img,.ss-fig img,.ue-fig{border-color:transparent;box-shadow:var(--lift)}
+
+/* dividers inside dashboard cards */
+.ue-bar,.ue-time,.sm-hint,.ga-hint,.fw-panel,.case-art,.case-dialog-art,.case-dialog .tools{border-color:transparent}
+.sm-panel,.ga-panel{border-left-color:transparent;border-top-color:transparent}
+
+/* pop-ups and floating legends over maps */
+.pp-pop .maplibregl-popup-content,.fl-root .maplibregl-popup-content,.map-tip{border-color:transparent;box-shadow:var(--lift-2)}
+.ue-legend,.pp-legend,.pop-legend{border-color:transparent;background:var(--float);box-shadow:var(--lift)}
+
+/* ---------- chips and secondary buttons: soft fill, no outline ---------- */
+.btn-line,.topbar details summary,.filter button,.case-dialog-close,.carousel-ctrl button,
+.chips li,.jump a,.lab-filter button,.map-zoom button,
+.ue-chip,.ue-chart-tabs button,.ue-arrow,.ue-compare-btn,
+.sm-tabs button,.ss-scroll button,.ss-box-nav button,
+.gr-close,.gr-zone-dl,
+.cm-player button,
+.fl-evnav button,.fl-jumps button,.fl-places button,
+.fw-seg button,.fw-chips button,
+.ga-chip,.ga-mode button,.ga-back,.ga-views button,
+.slip .tags li{border-color:transparent;background-color:var(--soft)}
+.btn-line:hover,.filter button:hover,.carousel-ctrl button:hover,.jump a:hover,.lab-filter button:hover,.map-zoom button:hover,
+.ue-chip:hover,.ue-chart-tabs button:hover,.ue-arrow:hover,.ue-compare-btn:hover,
+.sm-tabs button:hover,.ss-scroll button:hover,.ss-box-nav button:hover,
+.gr-close:hover,.gr-zone-dl:hover,.cm-player button:hover,
+.fl-evnav button:hover,.fl-jumps button:hover,.fl-places button:hover,
+.fw-seg button:hover,.fw-chips button:hover,
+.ga-chip:hover,.ga-mode button:hover,.ga-back:hover,.ga-views button:hover{border-color:transparent;background-color:var(--soft-hover)}
+
+/* segmented controls: one soft track, the chosen option filled */
+.ue-seg{border-color:transparent;background:var(--soft)}
+.ue-year{border-color:transparent;background:var(--sand);box-shadow:var(--lift)}
+
+/* room between neighbouring chips (e.g. the Fly to places under Flood Exposure) */
+[data-mode="exposure"] .fl-time .fl-jumps{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.fl-places{gap:.45rem}
+
+/* ---------- legend toggle (added by site.js to every legend over a map) ---------- */
+.legend-toggle{display:inline-flex;align-items:center;gap:.4rem;font:inherit;font-size:.85rem;font-weight:500;line-height:1;
+  padding:.5rem .8rem;border:0;border-radius:999px;background:var(--float);color:var(--ink);box-shadow:var(--lift);cursor:pointer}
+.legend-toggle:hover{background:var(--sheet)}
+.legend-toggle:focus-visible{outline:2px solid var(--water);outline-offset:2px}
+.legend-toggle svg{width:15px;height:15px;flex:none}
+.legend-toggle[aria-expanded="true"]{background:var(--ink);color:var(--paper)}
+.legend-toggle[hidden]{display:none}
+.legend-closed{display:none !important}
+.legend-down:not(.legend-closed){margin-top:44px}
+.legend-up:not(.legend-closed){margin-bottom:44px}
+.leaflet-control-container .legend-down,.leaflet-control-container .legend-up{margin-top:0;margin-bottom:0}
+.leaflet-control-container .legend-toggle{margin:10px 0 0 10px;pointer-events:auto;float:left;clear:both}
+.is-compare .legend-toggle{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .legend-collapsible:not(.legend-closed){animation:legend-in .18s var(--ease)}
+  @keyframes legend-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+}

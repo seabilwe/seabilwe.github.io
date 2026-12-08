@@ -31,6 +31,7 @@ const [before, after] = body ? body.replace('<!--SITE-FOOTER-->', footer).split(
 <link rel="stylesheet" href={`/assets/css/site.css?v=${CSS_VERSION}`}>
 <Fragment set:html={head} />
 <slot name="head" />
+<link rel="stylesheet" href={`/assets/css/minimal.css?v=${CSS_VERSION}`}>
 </head>
 <body>
 <header class="topbar">

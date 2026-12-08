@@ -152,4 +152,47 @@
         .finally(function () { status.hidden = false; btn.disabled = false; btn.textContent = "Send message"; status.focus(); });
     });
   }
+
+  /* Map legends: each legend over a map gets a "Legend" button that opens and
+     closes it. Legends start closed. Pages whose scripts hide a legend
+     (hidden attribute) hide its button too. Styles in minimal.css. */
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="4.5" width="5" height="4" rx="1"/><rect x="3.5" y="10" width="5" height="4" rx="1"/><rect x="3.5" y="15.5" width="5" height="4" rx="1"/><path d="M11.5 6.5h9M11.5 12h9M11.5 17.5h9"/></svg>';
+  function legends() {
+    document.querySelectorAll(".ue-legend,.pp-legend,.gr-key,.pop-legend").forEach(function (lg) {
+      if (lg.getAttribute("data-toggle")) return;
+      lg.setAttribute("data-toggle", "1");
+      var cs = getComputedStyle(lg);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "legend-toggle";
+      btn.innerHTML = ICON + "<span>Legend</span>";
+      // The corner each kind of legend sits in (computed styles report all four sides).
+      var corner = lg.classList.contains("ue-legend") ? ["top", "right"]
+        : lg.classList.contains("gr-key") ? ["bottom", "left"] : ["top", "left"];
+      if (lg.closest(".leaflet-control-container")) btn.className += " leaflet-control";
+      ["mousedown", "dblclick", "wheel", "touchstart"].forEach(function (ev) {
+        btn.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true });
+      });
+      if (!lg.closest(".leaflet-control-container") && cs.position === "absolute") {
+        btn.style.position = "absolute";
+        corner.forEach(function (k) { btn.style[k] = cs[k]; });
+        btn.style.zIndex = cs.zIndex === "auto" ? 5 : cs.zIndex;
+      }
+      lg.classList.add("legend-collapsible", corner[0] === "bottom" ? "legend-up" : "legend-down");
+      lg.parentNode.insertBefore(btn, lg);
+      function set(open) {
+        btn.setAttribute("aria-expanded", String(open));
+        btn.querySelector("span").textContent = open ? "Hide legend" : "Legend";
+        lg.classList.toggle("legend-closed", !open);
+      }
+      set(false);
+      btn.addEventListener("click", function () { set(btn.getAttribute("aria-expanded") !== "true"); });
+      function sync() { btn.hidden = lg.hidden; }
+      sync();
+      if (window.MutationObserver) new MutationObserver(sync).observe(lg, { attributes: true, attributeFilter: ["hidden"] });
+    });
+  }
+  if (document.readyState === "complete") legends();
+  else window.addEventListener("load", legends);
+  setTimeout(legends, 2500);
 })();
