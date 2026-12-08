@@ -36,7 +36,8 @@
 [data-mode="events"] .fl-time .fl-only-events.ue-track,[data-mode="growth"] .fl-time .fl-only-growth.ue-track{display:block}
 [data-mode="exposure"] .fl-time{grid-template-columns:minmax(0,1fr)}
 [data-mode="exposure"] .fl-time .fl-play{display:none}
-.fl-evnav{display:flex;gap:.3rem}
+.fl-evnav{display:flex;gap:.5rem}
+[data-mode="events"] .fl-time .fl-evnav{display:flex}
 .fl-evnav button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:1.1rem;line-height:1;cursor:pointer}
 .fl-ev-trackwrap{position:relative;padding:8px 0 20px}
 .fl-ev-track{position:relative;height:26px;border-bottom:1.5px solid var(--rule)}
