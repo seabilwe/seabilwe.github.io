@@ -1,5 +1,5 @@
 ---
-title: "URBAN-EDGE ZA"
+title: "Urban Growth"
 subtitle: "how Gauteng grew, 1975–2020"
 section: "lab"
 area: "urban"

@@ -1,5 +1,5 @@
 ---
-title: "FROST-WATCH ZA"
+title: "Frost Watch"
 subtitle: "how often does a Free State winter night freeze?"
 section: "lab"
 area: "water"

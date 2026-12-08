@@ -1,5 +1,6 @@
 ---
-title: "DATA-WATCH ZA"
+title: "Data Watch"
+subtitle: "monthly checks on the data behind a site"
 section: "lab"
 area: "data"
 type: "tool"

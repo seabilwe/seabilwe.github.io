@@ -1,6 +1,6 @@
 ---
-title: "WIND-SITE ZA"
-subtitle: "wind farms in the Cookhouse REDZ"
+title: "Wind Farm Siting"
+subtitle: "the Cookhouse renewable energy zone"
 section: "lab"
 area: "energy"
 type: "analysis"
