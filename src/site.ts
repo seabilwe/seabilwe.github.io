@@ -2,7 +2,7 @@
 // the project catalogue and the ported page bodies.
 
 export const SITE_URL = 'https://seabilwe.github.io';
-export const CSS_VERSION = '20261208e';
+export const CSS_VERSION = '20261208f';
 
 export type NavKey = 'home' | 'about' | 'work' | 'lab' | 'gallery' | 'writing' | 'contact' | '';
 
@@ -97,6 +97,20 @@ export function breadcrumbHtml(p: Project): string {
   let html = `<a href="/lab/">Spatial Lab</a> / <a href="/lab/?area=${p.area}">${esc(areaLabel(p.area))}</a>`;
   if (p.collection) html += ` / <a href="${COLLECTIONS[p.collection].href}">${esc(COLLECTIONS[p.collection].title)}</a>`;
   return html;
+}
+
+// The "Back to ..." button at the foot of a Lab project page: its collection if it has one, else its Lab subject.
+// site.js turns it into "Back to the Map Gallery" when the visitor arrived from the gallery.
+export function backLinkHtml(p: Project): string {
+  if (p.section === 'gallery') return '<a class="btn btn-line" href="/gallery/" data-back>Back to the Map Gallery</a>';
+  const to = p.collection
+    ? { href: COLLECTIONS[p.collection].href, label: COLLECTIONS[p.collection].title }
+    : { href: `/lab/?area=${p.area}`, label: areaLabel(p.area) };
+  return `<a class="btn btn-line" href="${to.href}" data-back>Back to ${esc(to.label)}</a>`;
+}
+
+export function fillBackLink(body: string, p: Project): string {
+  return body.replace('<!--BACKLINK-->', backLinkHtml(p));
 }
 
 export function fillBreadcrumb(body: string, crumb: string): string {

@@ -14,7 +14,7 @@
               <span class="map-card-thumb"><img src="/projects/site-screen-za/thumb.jpg" alt="A screened site on satellite imagery: buildable land in gold, a protected area strip, slope and power line servitude excluded" loading="lazy" width="800" height="500"></span>
               <div class="map-card-body">
                 <span class="topic">Tool &middot; QGIS Processing toolbox</span>
-                <h3>SITE-SCREEN ZA</h3>
+                <h3>Solar Site Screening</h3>
                 <p>Give it one farm boundary or a layer of fifty. It maps the constraints and buildable land, works out capacity, grid distance and grid capacity, gives each site a status, and writes a GeoPackage, an Excel schedule, a PDF map per site and a PowerPoint deck.</p>
                 <span class="map-card-go">Code on GitHub</span>
               </div>
@@ -25,7 +25,7 @@
               <span class="map-card-thumb"><img src="/projects/site-screen-za/data-watch-thumb.jpg" alt="A watched site with its 5 km search ring, nearby power lines, substations and other environmental applications" loading="lazy" width="800" height="500"></span>
               <div class="map-card-body">
                 <span class="topic">Tool &middot; Scheduled GitHub Action</span>
-                <h3>DATA-WATCH ZA</h3>
+                <h3>Data Watch</h3>
                 <p>Once a month it checks protected areas, OpenStreetMap power lines and substations, DFFE environmental applications and NTCSA grid capacity around each watched site, and opens an issue listing what changed, site by site.</p>
                 <span class="map-card-go">Code on GitHub</span>
               </div>
@@ -54,14 +54,14 @@
         <ul class="gr-dl">
           <li><div><b>Map of demo site C</b><span>The A4 PDF the tool writes for every site: constraints, buildable land, grid, permitting context and points to check.</span></div><a class="btn btn-solid" href="/projects/site-screen-za/site-screen-za_demo-site-c.pdf" download>Download map (PDF)</a></li>
           <li><div><b>Screening schedule</b><span>Excel: the ranked summary, hectares lost to each constraint, and every assumption with input checksums.</span></div><a class="btn btn-line" href="/projects/site-screen-za/site-screen-za_demo_schedule.xlsx" download>Download schedule (Excel)</a></li>
-          <li><div><b>The toolbox for QGIS</b><span>Plugin ZIP for Plugins &rsaquo; Install from ZIP, QGIS 3.34 or later. It needs the RE-SITE ZA prepared data; the README says how to build it.</span></div><a class="btn btn-line" href="/projects/site-screen-za/site_screen_za_plugin_v0.1.0.zip" download>Download plugin (ZIP)</a></li>
+          <li><div><b>The toolbox for QGIS</b><span>Plugin ZIP for Plugins &rsaquo; Install from ZIP, QGIS 3.34 or later. It needs the Solar Suitability prepared data; the README says how to build it.</span></div><a class="btn btn-line" href="/projects/site-screen-za/site_screen_za_plugin_v0.1.0.zip" download>Download plugin (ZIP)</a></li>
         </ul>
       </section>
 
       <section class="gr-how" aria-labelledby="how-h">
         <h2 id="how-h">How they work</h2>
         <details class="gr-more" open>
-          <summary>SITE-SCREEN ZA</summary>
+          <summary>Solar Site Screening</summary>
           <p>A Processing algorithm written in PyQGIS. Vectors are buffered and clipped exactly; slope and land cover are read from rasters with GDAL and NumPy. Each hectare is counted once, against the first constraint in a fixed order (protected area, land cover, river, slope, power line servitude, road, town), so the breakdown adds up. Every setback can be changed in the dialog, the rules behind the status are unit-tested, and each run writes a record with its parameters and SHA-256 checksums of the inputs.</p>
           <ul>
             <li>Setbacks: power line servitude half-widths by voltage (15.5&nbsp;m at 132&nbsp;kV to 40&nbsp;m at 765&nbsp;kV), 60&nbsp;m from national roads, 100&nbsp;m from rivers, 1&nbsp;km from towns; slope over 10° excluded.</li>
@@ -70,7 +70,7 @@
           </ul>
         </details>
         <details class="gr-more">
-          <summary>DATA-WATCH ZA</summary>
+          <summary>Data Watch</summary>
           <p>A Python package run by GitHub Actions on the 2nd of each month. For every source it keeps a small record of each feature within 5&nbsp;km of a watched site: ID, name, the attributes that matter, size, and a fingerprint of the geometry snapped to 1&nbsp;m. The next run compares records and reports anything new, gone, changed or reshaped, grouped by site. No geometry is stored, so no dataset is redistributed. A source that cannot be reached is reported, and the others still run.</p>
           <p>The first run on 1 December 2026 recorded a baseline: five protected areas and 19 power lines and substations near the three sites, DFFE's applications release 2025 Q1 in the national catalogue, and 13 documents on NTCSA's grid capacity page. <a href="https://github.com/seabilwe/data-watch-za/blob/main/reports/latest.md">Latest report</a>.</p>
         </details>
@@ -94,7 +94,7 @@
           <li><b>Coarse where the data is coarse.</b> Slope and land cover come from 250&nbsp;m grids and the river layer holds only major rivers; a finer slope raster can be supplied for detailed work.</li>
           <li><b>A prompt, not proof.</b> A change in OpenStreetMap or a new release is a reason to look, not evidence that something was built or approved.</li>
         </ul>
-        <p class="gr-actions"><a class="btn btn-solid" href="https://github.com/seabilwe/site-screen-za">SITE-SCREEN ZA on GitHub</a> <a class="btn btn-line" href="https://github.com/seabilwe/data-watch-za">DATA-WATCH ZA on GitHub</a> <a class="btn btn-line" href="/lab/">Back to all models</a></p>
+        <p class="gr-actions"><a class="btn btn-solid" href="https://github.com/seabilwe/site-screen-za">Solar Site Screening on GitHub</a> <a class="btn btn-line" href="https://github.com/seabilwe/data-watch-za">Data Watch on GitHub</a> <!--BACKLINK--></p>
       </section>
       <!--SITE-FOOTER-->
     </div>
