@@ -31,11 +31,11 @@ export function footerHtml(): string {
 // ---------------------------------------------------------------- catalogue
 
 export const AREAS = [
-  { key: 'energy', label: 'Energy and infrastructure' },
-  { key: 'water', label: 'Water and climate' },
-  { key: 'conservation', label: 'Conservation and land' },
-  { key: 'urban', label: 'Urban and population' },
-  { key: 'data', label: 'Data engineering and automation' },
+  { key: 'energy', label: 'Energy and infrastructure', cover: '/assets/img/lab/energy.jpg' },
+  { key: 'water', label: 'Water and climate', cover: '/assets/img/lab/water.jpg' },
+  { key: 'conservation', label: 'Conservation and land', cover: '/assets/img/lab/conservation.jpg' },
+  { key: 'urban', label: 'Urban and population', cover: '/assets/img/lab/urban.jpg' },
+  { key: 'data', label: 'Data engineering and automation', cover: '/assets/img/lab/data.jpg' },
 ] as const;
 
 export const TYPES: Record<string, string> = {
