@@ -1,16 +1,22 @@
 ---
-// Map Gallery: map series and standalone maps, then the maps from Spatial Lab projects.
+// Map Gallery: map series and standalone maps, then the map sheets from Spatial Lab projects,
+// one card per project with a carousel of its sheets and a button into the Lab.
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { PROJECTS } from '../../site';
+import { PROJECTS, TYPES, areaLabel, CSS_VERSION } from '../../site';
+import SHEETS from '../../content/gallery-sheets.json';
 
+type Sheet = { code: string; title: string; text: string; full: string; md: string };
+const sheets = SHEETS as Record<string, Sheet[]>;
 const own = PROJECTS.filter((p) => p.section === 'gallery');
-const fromLab = PROJECTS.filter((p) => p.section === 'lab' && p.inGallery);
+const fromLab = PROJECTS.filter((p) => p.section === 'lab' && sheets[p.slug]?.length);
+const cap = (s: Sheet) => `${s.code} · ${s.title}`;
 ---
-<Base nav="gallery" title="Map Gallery, Seabilwe Tilodi" description="Maps and map series by Seabilwe Tilodi: the #30DayMapChallenge folder, cartography and the maps behind her Spatial Lab projects.">
+<Base nav="gallery" title="Map Gallery, Seabilwe Tilodi" description="Maps and map series by Seabilwe Tilodi: the #30DayMapChallenge folder, cartography and the map sheets from her Spatial Lab projects.">
+  <link slot="head" rel="stylesheet" href={`/assets/css/gallery.css?v=${CSS_VERSION}`}>
   <header class="page-head">
     <h1>Map Gallery</h1>
-    <p class="lede">Map series and cartography, plus the maps from my Spatial Lab projects. Open a map to zoom in, page through the sheets or download them.</p>
+    <p class="lede">Map series and cartography, plus the finished map sheets from my Spatial Lab projects. Page through a project's sheets, open one full screen, or go to the project for the method and data.</p>
   </header>
   <section aria-labelledby="series-h">
     <div class="head"><div><h2 id="series-h">Map series and cartography</h2></div></div>
@@ -20,11 +26,39 @@ const fromLab = PROJECTS.filter((p) => p.section === 'lab' && p.inGallery);
   </section>
   <section aria-labelledby="labmaps-h">
     <div class="head">
-      <div><h2 id="labmaps-h">Maps from the Spatial Lab</h2><p>Each opens on its project page, with the method and data behind the maps.</p></div>
+      <div><h2 id="labmaps-h">Map sheets from the Spatial Lab</h2><p>{fromLab.reduce((n, p) => n + sheets[p.slug].length, 0)} QGIS map sheets from {fromLab.length} projects. Swipe or use the arrows; click a sheet to see it full screen.</p></div>
       <a href="/lab/">All Lab projects</a>
     </div>
-    <ul class="map-cards">
-      {fromLab.map((p) => <ProjectCard p={p} showArea />)}
+    <ul class="gl-cards">
+      {fromLab.map((p) => {
+        const s = sheets[p.slug];
+        return (
+          <li class="gl-card" data-area={p.area}>
+            <div class="gl-head">
+              <span class="topic">{TYPES[p.type]} · {areaLabel(p.area)}</span>
+              <h3>{p.title}</h3>
+            </div>
+            <div class:list={['carousel', 'gl-carousel', { 'gl-single': s.length === 1 }]} data-carousel aria-roledescription="carousel" aria-label={`Map sheets: ${p.title}`}>
+              <div class="sheet"><div class="sheet-inner carousel-track" tabindex="0" aria-label="Use the arrow keys or swipe to move between map sheets">
+                {s.map((m, i) => (
+                  <figure class="slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${s.length}`} data-cap={cap(m)}>
+                    <button class="gl-zoom" type="button" data-full={m.full} data-code={m.code} data-title={m.title} data-text={m.text} aria-label={`View map sheet ${m.code}, ${m.title}, full screen`}>
+                      <img src={m.md} alt={`Map sheet ${m.code}: ${m.title}. ${m.text}`} loading="lazy" width="1000" height="781">
+                    </button>
+                  </figure>
+                ))}
+              </div>
+              <div class="carousel-bar">
+                <p class="carousel-cap" aria-live="polite">{cap(s[0])}</p>
+                <div class="carousel-ctrl"><button type="button" data-prev aria-label="Previous map sheet">&larr;</button><span class="carousel-count">1 / {s.length}</span><button type="button" data-next aria-label="Next map sheet">&rarr;</button></div>
+              </div></div>
+            </div>
+            <p class="gl-sum">{p.summary}</p>
+            <a class="btn btn-solid gl-go" href={`${p.href}?from=gallery`}>Explore the project</a>
+          </li>
+        );
+      })}
     </ul>
   </section>
+  <script slot="tail" is:inline src={`/assets/js/gallery.js?v=${CSS_VERSION}`}></script>
 </Base>

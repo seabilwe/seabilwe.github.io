@@ -1,0 +1,397 @@
+{
+ "re-site-za": [
+  {
+   "code": "SZ-01",
+   "title": "How strong is the sun?",
+   "text": "Photovoltaic power potential: what one kilowatt-peak of panels would produce in a typical year. The middle 60% of the province lies between 1,954 and 2,010 kWh, a spread of about 3%. Almost all of it is first-class solar country, so the sun alone cannot pick the sites.",
+   "full": "/projects/re-site-za/img/SZ-01.jpg",
+   "md": "/projects/re-site-za/img/md/SZ-01.jpg"
+  },
+  {
+   "code": "SZ-02",
+   "title": "Where can panels not go?",
+   "text": "Protected areas, cropland, settlements, water and mines (from SANLC 2022) and slopes over 15° are taken out of the model: 9% of the province. Everywhere else is shaded by how flat the ground is. Space is not the Northern Cape's problem.",
+   "full": "/projects/re-site-za/img/SZ-02.jpg",
+   "md": "/projects/re-site-za/img/md/SZ-02.jpg"
+  },
+  {
+   "code": "SZ-03",
+   "title": "Close to the grid, but is it full?",
+   "text": "Blue bands show distance to the nearest line of 132 kV or more. Red dashed areas are NTCSA's main substation zones, labelled with how much new generation each substation could take. Under GCCA 2025 the Northern Cape supply area as a whole can take 0 MW, because the backbone carrying power out of the province is full.",
+   "full": "/projects/re-site-za/img/SZ-03.jpg",
+   "md": "/projects/re-site-za/img/md/SZ-03.jpg"
+  },
+  {
+   "code": "SZ-04",
+   "title": "Where solar fits best",
+   "text": "The five criteria combined, balanced weights: solar 30%, grid 25%, land cover 20%, terrain 15%, roads 10%. 161,523 km², 43% of the province, scores High or Very high, yet only 7% of that land lies inside the solar REDZ.",
+   "full": "/projects/re-site-za/img/SZ-04.jpg",
+   "md": "/projects/re-site-za/img/md/SZ-04.jpg"
+  },
+  {
+   "code": "SZ-05",
+   "title": "35 zones worth a closer look",
+   "text": "Land rated Very high under all three weightings, at least 10 km², split by substation zone and ranked. 80% of application land falls on ground the model rates High or better, an independent check on the method.",
+   "full": "/projects/re-site-za/img/SZ-05.jpg",
+   "md": "/projects/re-site-za/img/md/SZ-05.jpg"
+  },
+  {
+   "code": "SZ-06",
+   "title": "Does the answer change with the weights?",
+   "text": "The model run three ways: energy-led (solar 45%), infrastructure-led (grid 40%) and balanced. The map counts how many runs rate each place High or better. 65,445 km² stays High or better in all three, so the core of the result does not hang on one set of weights.",
+   "full": "/projects/re-site-za/img/SZ-06.jpg",
+   "md": "/projects/re-site-za/img/md/SZ-06.jpg"
+  }
+ ],
+ "wind-site-za": [
+  {
+   "code": "WZ-01",
+   "title": "Where does the wind blow hardest?",
+   "text": "Mean wind speed 150 m above the ground, the hub height of a modern 5 MW turbine (Global Wind Atlas). 24% of the REDZ averages 7.5 m/s or more, mostly on the high ground between Cookhouse and Bedford, where the first wind farms were built (triangles), and on the ridges towards Makhanda. Most of the wind's energy comes from the north-north-west and the east-south-east, so turbine rows are set across a 129°–309° axis.",
+   "full": "/projects/wind-site-za/img/WZ-01.jpg",
+   "md": "/projects/wind-site-za/img/md/WZ-01.jpg"
+  },
+  {
+   "code": "WZ-02",
+   "title": "Where can turbines not go?",
+   "text": "Setbacks for a turbine with a 230 m blade tip, and the land that is off limits. Where several apply, the first in the list is shown. 66% of the REDZ (4,855 km²) is left. Homes take little, partly because OpenStreetMap misses many farm buildings: finding them is the first job of the field check.",
+   "full": "/projects/wind-site-za/img/WZ-02.jpg",
+   "md": "/projects/wind-site-za/img/md/WZ-02.jpg"
+  },
+  {
+   "code": "WZ-03",
+   "title": "Where wind farms fit best",
+   "text": "Six criteria scored 1–5 and weighted: wind 40%, distance to a 132 kV+ substation 20%, priority-bird records 15%, slope 10%, road access 10%, land cover 5%. The model was not told where the 306 operating turbines are, yet 79% of them stand on High or Very high ground, which covers only 28% of the open land.",
+   "full": "/projects/wind-site-za/img/WZ-03.jpg",
+   "md": "/projects/wind-site-za/img/md/WZ-03.jpg"
+  },
+  {
+   "code": "WZ-04",
+   "title": "12 zones, 367 turbines",
+   "text": "Blocks of at least 8 km² scoring 3.8 or more, clear of operating wind farms, filled with turbines 5 rotor diameters apart across the wind and 8 along it. Together: 1,835 MW and about 5,814 GWh a year after losses.",
+   "full": "/projects/wind-site-za/img/WZ-04.jpg",
+   "md": "/projects/wind-site-za/img/md/WZ-04.jpg"
+  },
+  {
+   "code": "WZ-05",
+   "title": "A short way to the grid, but no room on it",
+   "text": "Least-cost routes from each zone to the nearest substation of 132 kV or more: 99 km in all, the longest 22 km. Distance is not the problem. Under NTCSA's GCCA 2025 the Eastern Cape supply area can take 0 MW of new generation, and the Poseidon transmission substation 47 MW, against 1,835 MW of potential here.",
+   "full": "/projects/wind-site-za/img/WZ-05.jpg",
+   "md": "/projects/wind-site-za/img/md/WZ-05.jpg"
+  },
+  {
+   "code": "WZ-06",
+   "title": "Who would see them?",
+   "text": "From how many of the 367 proposed turbines a person could see a blade tip, up to 20 km away, over bare terrain. 4,582 km² would see at least one, including 21 towns, villages and suburbs; Golden Valley would see 73. Visibility is weighed in the visual impact assessment rather than used to exclude land.",
+   "full": "/projects/wind-site-za/img/WZ-06.jpg",
+   "md": "/projects/wind-site-za/img/md/WZ-06.jpg"
+  }
+ ],
+ "who-holds-the-tap": [
+  {
+   "code": "AF-01",
+   "title": "Where Africa's rivers run",
+   "text": "HydroRIVERS channels drawn by average discharge over 12,345 HydroBASINS sub-basins. Sand marks the 35.9% of the continent whose water never reaches the sea: Lake Chad, the Okavango delta and the dry hollows of the Sahara.",
+   "full": "/projects/who-holds-the-tap/img/AF-01.jpg",
+   "md": "/projects/who-holds-the-tap/img/md/AF-01.jpg"
+  },
+  {
+   "code": "AF-02",
+   "title": "How much of the river comes from abroad?",
+   "text": "For every sub-basin, the share of its upstream catchment lying in another country, traced through the river network. Dark blue means the water arriving there was mostly collected across a border. 49% of Africa's land drains into a neighbour before it reaches the sea.",
+   "full": "/projects/who-holds-the-tap/img/AF-02.jpg",
+   "md": "/projects/who-holds-the-tap/img/md/AF-02.jpg"
+  },
+  {
+   "code": "AF-03",
+   "title": "Who lives downstream?",
+   "text": "Shading: the share of each country's 2025 population living where at least half of the upstream catchment is foreign. Circles: how many people that is. 383 million people, a quarter of Africa, led by Egypt (94%), Somalia (77%) and the Republic of the Congo (74%).",
+   "full": "/projects/who-holds-the-tap/img/AF-03.jpg",
+   "md": "/projects/who-holds-the-tap/img/md/AF-03.jpg"
+  },
+  {
+   "code": "AF-04",
+   "title": "Borrowed water, under pressure",
+   "text": "Upstream dependency crossed with WRI Aqueduct baseline water stress. The darkest places borrow most of their river and already use most of it: 111 million people live there, 106 million of them along Egypt's Nile.",
+   "full": "/projects/who-holds-the-tap/img/AF-04.jpg",
+   "md": "/projects/who-holds-the-tap/img/md/AF-04.jpg"
+  },
+  {
+   "code": "AF-05",
+   "title": "Storage upstream of a border",
+   "text": "Reservoirs of 0.1 km³ or more, sized by built storage. Red dams hold water that flows on into another country: 42% of the continent's built storage, led by Kariba above Mozambique and the Grand Ethiopian Renaissance Dam above Sudan and Egypt.",
+   "full": "/projects/who-holds-the-tap/img/AF-05.jpg",
+   "md": "/projects/who-holds-the-tap/img/md/AF-05.jpg"
+  },
+  {
+   "code": "AF-06",
+   "title": "Juba–Shebelle: no basin body",
+   "text": "Ethiopia's highlands collect most of the water that reaches southern Somalia. 12.3 million people depend on it, the basin has no river basin organisation, and the Transboundary Freshwater Dispute Database rates its tension risk 4 out of 5.",
+   "full": "/projects/who-holds-the-tap/img/AF-06.jpg",
+   "md": "/projects/who-holds-the-tap/img/md/AF-06.jpg"
+  }
+ ],
+ "urban-edge-za": [
+  {
+   "code": "UE-01",
+   "title": "Where Gauteng grew",
+   "text": "The year each hectare of Gauteng first became built-up land, 1975–2020.",
+   "full": "/projects/urban-edge-za/img/UE-01.jpg",
+   "md": "/projects/urban-edge-za/img/md/UE-01.jpg"
+  },
+  {
+   "code": "UE-02",
+   "title": "How the land was added",
+   "text": "New built-up land in each period, as infill, edge growth or leapfrog development.",
+   "full": "/projects/urban-edge-za/img/UE-02.jpg",
+   "md": "/projects/urban-edge-za/img/md/UE-02.jpg"
+  },
+  {
+   "code": "UE-03",
+   "title": "Two Gautengs",
+   "text": "Built area per person by municipality, 1975 and 2020: the metros grew denser, the outer municipalities spread out.",
+   "full": "/projects/urban-edge-za/img/UE-03.jpg",
+   "md": "/projects/urban-edge-za/img/md/UE-03.jpg"
+  },
+  {
+   "code": "UE-04",
+   "title": "Homes and jobs",
+   "text": "Where non-residential building (offices, shops, industry) grew between 1975 and 2020, against new homes.",
+   "full": "/projects/urban-edge-za/img/UE-04.jpg",
+   "md": "/projects/urban-edge-za/img/md/UE-04.jpg"
+  }
+ ],
+ "flood-line-za": [
+  {
+   "code": "FL-01",
+   "title": "Low ground and reported floods",
+   "text": "Low-lying land along Gauteng's streams, with the floods reported on it since 2016.",
+   "full": "/projects/flood-line-za/img/FL-01.jpg",
+   "md": "/projects/flood-line-za/img/md/FL-01.jpg"
+  },
+  {
+   "code": "FL-02",
+   "title": "Building on low ground",
+   "text": "Built-up land on low-lying ground, coloured by the period it was first built, 1975 to 2020.",
+   "full": "/projects/flood-line-za/img/FL-02.jpg",
+   "md": "/projects/flood-line-za/img/md/FL-02.jpg"
+  },
+  {
+   "code": "FL-03",
+   "title": "Who lives on low ground",
+   "text": "The share of each ward's residents who live on low-lying land.",
+   "full": "/projects/flood-line-za/img/FL-03.jpg",
+   "md": "/projects/flood-line-za/img/md/FL-03.jpg"
+  },
+  {
+   "code": "FL-04",
+   "title": "Alexandra and the Jukskei",
+   "text": "Buildings, schools and clinics on low-lying land along the Jukskei.",
+   "full": "/projects/flood-line-za/img/FL-04.jpg",
+   "md": "/projects/flood-line-za/img/md/FL-04.jpg"
+  }
+ ],
+ "frost-watch-za": [
+  {
+   "code": "FW-01",
+   "title": "How often a winter night freezes",
+   "text": "Share of clear winter nights with the ground below 0 °C, June to August 2009–2018.",
+   "full": "/projects/frost-watch-za/img/FW-01.jpg",
+   "md": "/projects/frost-watch-za/img/md/FW-01.jpg"
+  },
+  {
+   "code": "FW-02",
+   "title": "July is the hardest",
+   "text": "Frost share in June, July and August.",
+   "full": "/projects/frost-watch-za/img/FW-02.jpg",
+   "md": "/projects/frost-watch-za/img/md/FW-02.jpg"
+  },
+  {
+   "code": "FW-03",
+   "title": "The ground on a winter night",
+   "text": "Average night land surface temperature, June to August, with the nine weather stations.",
+   "full": "/projects/frost-watch-za/img/FW-03.jpg",
+   "md": "/projects/frost-watch-za/img/md/FW-03.jpg"
+  },
+  {
+   "code": "FW-04",
+   "title": "No two winters alike",
+   "text": "Frost share for each winter, 2009 to 2018.",
+   "full": "/projects/frost-watch-za/img/FW-04.jpg",
+   "md": "/projects/frost-watch-za/img/md/FW-04.jpg"
+  },
+  {
+   "code": "FW-05",
+   "title": "A flaw in the satellite record",
+   "text": "Usable nights per pixel, and the MODIS tile seam near 30° S.",
+   "full": "/projects/frost-watch-za/img/FW-05.jpg",
+   "md": "/projects/frost-watch-za/img/md/FW-05.jpg"
+  }
+ ],
+ "park-pulse-za": [
+  {
+   "code": "PP-01",
+   "title": "Four kinds of pressure",
+   "text": "1,704 protected areas typed by pressure from people, climate or both.",
+   "full": "/projects/park-pulse-za/img/PP-01.jpg",
+   "md": "/projects/park-pulse-za/img/md/PP-01.jpg"
+  },
+  {
+   "code": "PP-02",
+   "title": "Warming is almost everywhere",
+   "text": "Trend in maximum temperature since 1991, for each protected area.",
+   "full": "/projects/park-pulse-za/img/PP-02.jpg",
+   "md": "/projects/park-pulse-za/img/md/PP-02.jpg"
+  },
+  {
+   "code": "PP-03",
+   "title": "People are moving closer",
+   "text": "Growth in built-up land within 10 km of each protected area, 2000–2025.",
+   "full": "/projects/park-pulse-za/img/PP-03.jpg",
+   "md": "/projects/park-pulse-za/img/md/PP-03.jpg"
+  },
+  {
+   "code": "PP-04",
+   "title": "Magaliesberg: the city arrives",
+   "text": "Built-up land in and around the biosphere reserve, 1990, 2020 and the 2030 projection.",
+   "full": "/projects/park-pulse-za/img/PP-04.jpg",
+   "md": "/projects/park-pulse-za/img/md/PP-04.jpg"
+  },
+  {
+   "code": "PP-05",
+   "title": "Kruger to Canyons",
+   "text": "Built-up land in a reserve that 1.3 million people live in, 1990 to 2030.",
+   "full": "/projects/park-pulse-za/img/PP-05.jpg",
+   "md": "/projects/park-pulse-za/img/md/PP-05.jpg"
+  },
+  {
+   "code": "PP-06",
+   "title": "Kogelberg",
+   "text": "Coastal towns' built-up land between the mountains and the sea, 1990 to 2030.",
+   "full": "/projects/park-pulse-za/img/PP-06.jpg",
+   "md": "/projects/park-pulse-za/img/md/PP-06.jpg"
+  }
+ ],
+ "chrissiesmeer-revisited": [
+  {
+   "code": "CH-01",
+   "title": "A lake district on the Highveld",
+   "text": "Every place Landsat has seen water since 1984, with the April 2018 field samples.",
+   "full": "/projects/chrissiesmeer-revisited/img/CH-01.jpg",
+   "md": "/projects/chrissiesmeer-revisited/img/md/CH-01.jpg"
+  },
+  {
+   "code": "CH-02",
+   "title": "Permanent, seasonal or temporary?",
+   "text": "92 pans classified from 35 years of Landsat.",
+   "full": "/projects/chrissiesmeer-revisited/img/CH-02.jpg",
+   "md": "/projects/chrissiesmeer-revisited/img/md/CH-02.jpg"
+  },
+  {
+   "code": "CH-03",
+   "title": "2016, my honours year",
+   "text": "Water in 2016, a dry El Niño year, with my 2016 NDWI pan outlines.",
+   "full": "/projects/chrissiesmeer-revisited/img/CH-03.jpg",
+   "md": "/projects/chrissiesmeer-revisited/img/md/CH-03.jpg"
+  },
+  {
+   "code": "CH-04",
+   "title": "The neighbours: coal",
+   "text": "Mining land and coal-fired power stations around the protected environment.",
+   "full": "/projects/chrissiesmeer-revisited/img/CH-04.jpg",
+   "md": "/projects/chrissiesmeer-revisited/img/md/CH-04.jpg"
+  }
+ ],
+ "geoready": [
+  {
+   "code": "GR-01",
+   "title": "Where solar is allowed",
+   "text": "Exclusion reasons for every 250 m cell of the Northern Cape.",
+   "full": "/projects/geoready/img/GR-01.jpg",
+   "md": "/projects/geoready/img/md/GR-01.jpg"
+  },
+  {
+   "code": "GR-02",
+   "title": "Ready if the backbone were reinforced",
+   "text": "Readiness of each 10 km zone, with the zones that get grid capacity.",
+   "full": "/projects/geoready/img/GR-02.jpg",
+   "md": "/projects/geoready/img/md/GR-02.jpg"
+  },
+  {
+   "code": "GR-03",
+   "title": "As the grid stands",
+   "text": "Which grid limit each zone sits behind under GCCA 2025.",
+   "full": "/projects/geoready/img/GR-03.jpg",
+   "md": "/projects/geoready/img/md/GR-03.jpg"
+  },
+  {
+   "code": "GR-04",
+   "title": "What each megawatt would cost",
+   "text": "Indicative levelised cost of each zone, base assumptions.",
+   "full": "/projects/geoready/img/GR-04.jpg",
+   "md": "/projects/geoready/img/md/GR-04.jpg"
+  }
+ ],
+ "geo-asset-za": [
+  {
+   "code": "GA-01",
+   "title": "One register, 11,879 assets",
+   "text": "Roads, lights, water, stormwater, electricity and facilities in one PostGIS register.",
+   "full": "/projects/geo-asset-za/img/GA-01.jpg",
+   "md": "/projects/geo-asset-za/img/md/GA-01.jpg"
+  },
+  {
+   "code": "GA-02",
+   "title": "Condition of the network",
+   "text": "Latest condition grade, with the assets whose inspection is overdue.",
+   "full": "/projects/geo-asset-za/img/GA-02.jpg",
+   "md": "/projects/geo-asset-za/img/md/GA-02.jpg"
+  },
+  {
+   "code": "GA-03",
+   "title": "Where to send the crews first",
+   "text": "Maintenance risk score from a SQL layer over the priority summary.",
+   "full": "/projects/geo-asset-za/img/GA-03.jpg",
+   "md": "/projects/geo-asset-za/img/md/GA-03.jpg"
+  }
+ ],
+ "site-screen-za": [
+  {
+   "code": "SS-01",
+   "title": "Three demo sites, one run",
+   "text": "Three Northern Cape sites screened in one click.",
+   "full": "/projects/site-screen-za/img/SS-01.jpg",
+   "md": "/projects/site-screen-za/img/md/SS-01.jpg"
+  },
+  {
+   "code": "SS-02",
+   "title": "Demo site A",
+   "text": "Constraints, buildable land and the nearest grid.",
+   "full": "/projects/site-screen-za/img/SS-02.jpg",
+   "md": "/projects/site-screen-za/img/md/SS-02.jpg"
+  },
+  {
+   "code": "SS-03",
+   "title": "Demo site B",
+   "text": "Constraints, buildable land and the nearest grid.",
+   "full": "/projects/site-screen-za/img/SS-03.jpg",
+   "md": "/projects/site-screen-za/img/md/SS-03.jpg"
+  },
+  {
+   "code": "SS-04",
+   "title": "Demo site C",
+   "text": "Constraints, buildable land and the nearest grid.",
+   "full": "/projects/site-screen-za/img/SS-04.jpg",
+   "md": "/projects/site-screen-za/img/md/SS-04.jpg"
+  }
+ ],
+ "where-the-world-lives": [
+  {
+   "code": "WL-01",
+   "title": "Where the world lives, 2025",
+   "text": "World population density at 1 km from the Global Human Settlement Layer, with the largest cities marked.",
+   "full": "/projects/where-the-world-lives/img/WL-01.jpg",
+   "md": "/projects/where-the-world-lives/img/md/WL-01.jpg"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+/* Map Gallery: one card per Lab project, a carousel of its map sheets, and a full-screen viewer. */
+.gl-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,30rem),1fr));gap:2.25rem 1.75rem}
+.gl-card{display:flex;flex-direction:column;gap:.7rem}
+.gl-head .topic{display:block;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--contour-deep)}
+.gl-head h3{margin:.15rem 0 0;font-family:var(--serif);font-size:var(--step-1);line-height:1.2}
+.gl-carousel{max-width:none}
+.gl-carousel .carousel-track{aspect-ratio:32/25;background:var(--sheet)}
+.gl-carousel .slide{display:grid;place-items:center}
+.gl-zoom{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+.gl-zoom:focus-visible{outline:2px solid var(--water);outline-offset:-4px}
+.gl-zoom img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .35s var(--ease)}
+.gl-zoom:hover img{transform:scale(1.015)}
+.gl-carousel .carousel-cap{font-style:normal;font-size:.95rem;color:var(--ink)}
+.gl-single .carousel-ctrl{display:none}
+.gl-sum{margin:0;color:var(--ink-soft);font-size:1rem;line-height:1.45;text-wrap:pretty}
+.gl-go{align-self:flex-start;margin-top:.15rem}
+
+/* full-screen viewer */
+.gl-box{border:0;padding:0;max-width:min(96vw,1500px);width:100%;max-height:96vh;background:var(--sheet);color:var(--ink);border-radius:var(--radius-lg);box-shadow:var(--lift-2,0 20px 60px rgba(0,0,0,.25))}
+.gl-box::backdrop{background:rgba(28,42,40,.78)}
+.gl-box-in{display:flex;flex-direction:column;max-height:96vh}
+.gl-box-img{flex:1;min-height:0;display:grid;place-items:center;padding:1rem 1rem 0;overflow:auto}
+.gl-box-img img{max-width:100%;max-height:calc(96vh - 8.5rem);object-fit:contain;display:block}
+.gl-box-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1.5rem;padding:.85rem 1.25rem 1rem}
+.gl-box-cap h3{margin:0;font-family:var(--serif);font-size:var(--step-1)}
+.gl-box-cap p{margin:.2rem 0 0;color:var(--ink-soft);font-size:.95rem;max-width:60ch}
+.gl-box-cap .gl-code{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--contour-deep)}
+.gl-box-nav{display:flex;align-items:center;gap:.5rem}
+.gl-box-nav button,.gl-box-nav a{font:inherit;font-size:1rem;min-width:44px;height:44px;padding:0 .9rem;display:inline-grid;place-items:center;border:0;background:var(--soft);color:var(--ink);border-radius:999px;cursor:pointer;text-decoration:none}
+.gl-box-nav button:hover,.gl-box-nav a:hover{background:var(--soft-hover)}
+.gl-box-count{font-size:.95rem;color:var(--ink-soft);min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
+html.gl-lock{overflow:hidden}
+@media (max-width:520px){.gl-box-foot{padding:.75rem}.gl-box-nav{width:100%;justify-content:space-between}}

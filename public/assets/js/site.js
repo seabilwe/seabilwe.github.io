@@ -196,3 +196,17 @@
   else window.addEventListener("load", legends);
   setTimeout(legends, 2500);
 })();
+
+/* Lab project pages: send visitors who came from the Map Gallery back there. */
+(function () {
+  try {
+    var ref = document.referrer ? new URL(document.referrer) : null;
+    var fromGallery = /[?&]from=gallery\b/.test(location.search) ||
+      (ref && ref.origin === location.origin && ref.pathname.indexOf("/gallery") === 0);
+    if (!fromGallery) return;
+    document.querySelectorAll("a[data-back]").forEach(function (a) {
+      a.href = "/gallery/";
+      a.textContent = "Back to the Map Gallery";
+    });
+  } catch (e) { /* keep the default Lab link */ }
+})();
