@@ -1,5 +1,6 @@
 ---
-title: "SITE-SCREEN ZA"
+title: "Solar Site Screening"
+subtitle: "solar sites screened in one click"
 section: "lab"
 area: "energy"
 type: "tool"

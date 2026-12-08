@@ -1,6 +1,6 @@
 ---
-title: "GEO-ASSET ZA"
-subtitle: "a municipal asset database"
+title: "Municipal Asset Database"
+subtitle: "infrastructure in Hatfield, Tshwane"
 section: "lab"
 area: "data"
 type: "database"

@@ -1,5 +1,6 @@
 ---
-title: "PARK-PULSE ZA"
+title: "Park Pulse"
+subtitle: "pressure on South Africa’s protected areas"
 section: "lab"
 area: "conservation"
 type: "story"

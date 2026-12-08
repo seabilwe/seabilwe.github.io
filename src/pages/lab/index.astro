@@ -1,13 +1,23 @@
 ---
-// Spatial Lab: every research project, grouped by subject, filterable by subject and type.
-// Cards come from src/content/projects/*.md (section: lab).
+// Spatial Lab. Opens on one card per subject; picking a subject (or a type)
+// shows its projects. Cards come from src/content/projects/*.md (section: lab).
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { PROJECTS, AREAS, TYPES, COLLECTIONS } from '../../site';
 
 const lab = PROJECTS.filter((p) => p.section === 'lab');
 const types = Object.keys(TYPES).filter((t) => lab.some((p) => p.type === t));
-const groups = AREAS.map((a) => ({ ...a, items: lab.filter((p) => p.area === a.key) })).filter((g) => g.items.length);
+const groups = AREAS.map((a) => {
+  const items = lab.filter((p) => p.area === a.key);
+  const inCollection = items.filter((p) => p.collection);
+  const collections = [...new Set(inCollection.map((p) => p.collection!))].map((key) => ({
+    key, ...COLLECTIONS[key], items: inCollection.filter((p) => p.collection === key),
+  }));
+  const others = items.filter((p) => !p.collection);
+  const kinds = [...new Set(items.map((p) => TYPES[p.type].toLowerCase()))];
+  return { ...a, items, collections, others, kinds, thumbs: items.filter((p) => p.thumb).slice(0, 3) };
+}).filter((g) => g.items.length);
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 ---
 <Base nav="lab" title="Spatial Lab, Seabilwe Tilodi" description="Personal geospatial research projects by Seabilwe Tilodi: models, spatial analyses, interactive maps and data engineering, mostly in South Africa.">
   <header class="page-head">
@@ -28,18 +38,47 @@ const groups = AREAS.map((a) => ({ ...a, items: lab.filter((p) => p.area === a.k
     <p class="lab-count" aria-live="polite"></p>
   </div>
 
+  <section class="lab-subjects" data-lab-subjects aria-label="Subjects">
+    <ul class="subject-cards">
+      {groups.map((g) => (
+        <li>
+          <a class="subject-card" href={`/lab/?area=${g.key}`} data-area-link={g.key}>
+            <span class:list={['subject-thumbs', `n${g.thumbs.length}`]} aria-hidden="true">
+              {g.thumbs.map((p) => <img src={p.thumb} alt="" loading="lazy">)}
+            </span>
+            <span class="subject-body">
+              <span class="topic">{plural(g.items.length, 'project')}</span>
+              <h2>{g.label}</h2>
+              <span class="subject-list">{g.items.map((p) => p.title).join(' · ')}</span>
+              <span class="map-card-go">See the projects</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   {groups.map((g) => (
     <section class="lab-area" data-area={g.key} aria-labelledby={`area-${g.key}`}>
-      <div class="head"><div><h2 id={`area-${g.key}`}>{g.label}</h2></div></div>
-      {g.key === 'energy' && (
-        <p class="lab-collection">GeoReady, Heat Load and Grid Reach form the <a href={COLLECTIONS['open-energy-geohub'].href}>{COLLECTIONS['open-energy-geohub'].title}</a> collection.</p>
+      <div class="head"><div><h2 id={`area-${g.key}`}>{g.label}</h2></div><a href="/lab/" data-lab-reset>All subjects</a></div>
+      {g.collections.map((c) => (
+        <div class="lab-collection" data-collection>
+          <div class="lab-collection-head">
+            <h3>{c.title}</h3>
+            <p>A collection of {plural(c.items.length, 'model')} that share data and methods. <a href={c.href}>About the collection</a></p>
+          </div>
+          <ul class="map-cards">{c.items.map((p) => <ProjectCard p={p} />)}</ul>
+        </div>
+      ))}
+      {g.others.length > 0 && (
+        <div data-collection>
+          {g.collections.length > 0 && <h3 class="lab-subhead">Other {g.label.toLowerCase()} projects</h3>}
+          <ul class="map-cards">{g.others.map((p) => <ProjectCard p={p} />)}</ul>
+        </div>
       )}
-      <ul class="map-cards">
-        {g.items.map((p) => <ProjectCard p={p} />)}
-      </ul>
     </section>
   ))}
   <p class="lab-empty" hidden>Nothing matches both filters yet. <button type="button" class="btn btn-line" data-lab-reset>Show everything</button></p>
 
-  <script is:inline src="/assets/js/lab-filter.js" slot="tail"></script>
+  <script is:inline src="/assets/js/lab-filter.js?v=2" slot="tail"></script>
 </Base>

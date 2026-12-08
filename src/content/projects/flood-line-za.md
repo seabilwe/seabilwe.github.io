@@ -1,5 +1,5 @@
 ---
-title: "FLOOD-LINE ZA"
+title: "Flood Exposure"
 subtitle: "where Gauteng floods, and who lives there"
 section: "lab"
 area: "water"

@@ -5,7 +5,6 @@ interface Props { p: Project; showArea?: boolean }
 const { p, showArea = false } = Astro.props;
 const ready = p.status !== 'development';
 const kicker = showArea && p.area ? `${TYPES[p.type]} · ${areaLabel(p.area)}` : p.topic;
-const heading = p.subtitle ? `${p.title}: ${p.subtitle}` : p.title;
 const Tag = ready ? 'a' : 'div';
 ---
 <li data-area={p.area} data-type={p.type}>
@@ -15,7 +14,8 @@ const Tag = ready ? 'a' : 'div';
       : <span class="map-card-thumb" aria-hidden="true"></span>}
     <div class="map-card-body">
       <span class="topic">{kicker}</span>
-      <h3>{heading}</h3>
+      <h3>{p.title}</h3>
+      {p.subtitle && <span class="map-card-sub">{p.subtitle}</span>}
       <p>{p.summary}</p>
       {ready
         ? <span class="map-card-go">{p.cta}{p.status === 'preview' && !p.cta?.includes('preview') ? ' (preview)' : ''}</span>

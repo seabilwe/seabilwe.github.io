@@ -1,6 +1,6 @@
 ---
-title: "RE-SITE ZA"
-subtitle: "solar suitability in the Northern Cape"
+title: "Solar Suitability"
+subtitle: "where solar fits in the Northern Cape"
 section: "lab"
 area: "energy"
 type: "analysis"
