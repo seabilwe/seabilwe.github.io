@@ -1,0 +1,174 @@
+<div class="wrap">
+      <header class="page-head">
+        <!--BREADCRUMB:topic-->
+        <h1>FROST-WATCH ZA: how often does a Free State winter night freeze?</h1>
+        <p class="lede">For my MSc in 2020 I asked whether a satellite's night-time land surface temperature could pick out frost on Free State farmland. Six years on I re-ran the whole study in QGIS and Python, with real nights instead of averages, and fixed what my examiners and I missed.</p>
+      </header>
+    </div>
+
+    <div class="pp-story fw-story" data-frost-watch data-base="/projects/frost-watch-za/">
+      <div class="pp-steps">
+        <section class="pp-step" data-s="intro">
+          <div class="pp-card">
+            <h2>Ten winters, 920 nights, one square kilometre at a time</h2>
+            <p>NASA's Aqua satellite passes over the Free State at about 01:10 every night. On a clear night its MODIS sensor measures how cold the ground is. The map shows how often that ground dropped below freezing, June to August, 2009 to 2018.</p>
+            <div class="fw-figs">
+              <div><b>43%</b><span>of clear winter nights below 0 °C at the surface</span></div>
+              <div><b>0.80</b><span>AUC: frost nights picked out at stations the model never saw</span></div>
+              <div><b>1 km</b><span>pixels, 920 nights, 9 weather stations</span></div>
+            </div>
+            <p class="fw-loading">Loading the map…</p>
+            <span class="pp-scrollhint">Scroll to begin</span>
+          </div>
+        </section>
+        <section class="pp-step" data-s="stations">
+          <div class="pp-card">
+            <h2>Nine weather stations for 130 000 km²</h2>
+            <p>The Free State grows much of South Africa's maize and its dryland winter wheat. Frost shapes planting dates and can damage crops that are still in the field. But only nine South African Weather Service stations recorded daily minimum temperatures here across 2009–2018.</p>
+            <p>The black dots are those stations. Everything between them is what the satellite has to fill in.</p>
+          </div>
+        </section>
+        <section class="pp-step" data-s="lst">
+          <div class="pp-card">
+            <h2>A satellite sees the ground, not the air</h2>
+            <p>Land surface temperature (LST) is how cold the soil and plants are, not the air in a weather screen. The map shows the average winter-night LST; blue is below freezing.</p>
+            <div class="fw-fig" id="fw-f-hist" style="height:230px" role="img" aria-label="Heat map of satellite night LST against screen minimum temperature"></div>
+            <p class="pp-note">Each square counts station-nights; the brown line is the fitted relationship and the dashes are a perfect match.</p>
+            <p>One correction mattered. MODIS dates its files in UTC, so the 01:10 pass belongs with the next morning's weather-station minimum. Matching on that day lifts the correlation from 0.62 to 0.71.</p>
+          </div>
+        </section>
+        <section class="pp-step" data-s="where">
+          <div class="pp-card">
+            <h2>Frost settles along the eastern escarpment</h2>
+            <p>Share of cloud-free nights with night LST below 0 °C. Pick a month: July is the hardest, and by August the south-west has mostly thawed.</p>
+            <div class="fw-seg" id="fw-month" role="group" aria-label="Month">
+              <button type="button" data-m="jja" aria-pressed="true">Whole winter</button><button type="button" data-m="jun" aria-pressed="false">June</button><button type="button" data-m="jul" aria-pressed="false">July</button><button type="button" data-m="aug" aria-pressed="false">August</button>
+            </div>
+            <div class="fw-rows" id="fw-months"></div>
+            <p class="pp-note">Hover over or tap the map for any square kilometre's value.</p>
+          </div>
+        </section>
+        <section class="pp-step" data-s="winters">
+          <div class="pp-card">
+            <h2>No two winters alike</h2>
+            <p>Each frame is one winter, June to August. 2011 and 2014 froze on about half of all clear nights; 2015 and 2016 on only a third.</p>
+            <div class="fw-player">
+              <button type="button" id="fw-play" aria-label="Play the winters">▶</button>
+              <input type="range" id="fw-yr" min="2009" max="2018" step="1" value="2011" aria-label="Winter">
+              <output id="fw-yr-out">2011</output>
+            </div>
+            <div class="fw-fig" id="fw-f-winters" style="height:140px" role="img" aria-label="Province mean frost-night share by winter"></div>
+          </div>
+        </section>
+        <section class="pp-step" data-s="pixel">
+          <div class="pp-card">
+            <h2>Every square kilometre has a record</h2>
+            <p>Click or tap anywhere in the province to see that pixel's ten winters, its months and its average winter night. It starts on a farm near the Lesotho border.</p>
+            <div class="fw-panel" id="fw-pix"></div>
+          </div>
+        </section>
+        <section class="pp-step" data-s="station">
+          <div class="pp-card">
+            <h2>What the stations say</h2>
+            <p>Choose a station. The bars are air-frost nights (screen minimum below 0 °C) in each winter; underneath is how far its pixel's LST sits from the screen.</p>
+            <div class="fw-chips" id="fw-chips"></div>
+            <div class="fw-panel" id="fw-stn"></div>
+          </div>
+        </section>
+        <section class="pp-step" data-s="model">
+          <div class="pp-card">
+            <h2>The 1.00 that wasn't</h2>
+            <p>In 2020 my best model added frost and growing degree days to LST. Both are calculated from the minimum temperature that defines a frost night, so the model was handed the answer: tested on stations left out of fitting, it scores a perfect 1.00. LST alone, the honest test, scores 0.80.</p>
+            <div class="fw-seg" id="fw-def" role="group" aria-label="Frost definition">
+              <button type="button" data-d="frost_lt2" aria-pressed="true">Tmin below 2 °C</button><button type="button" data-d="frost_lt0" aria-pressed="false">Below 0 °C</button>
+            </div>
+            <div class="fw-fig" id="fw-f-roc" style="height:270px" role="img" aria-label="ROC curves for three frost models"></div>
+            <div class="fw-key" id="fw-roc-key"></div>
+            <p class="pp-note">Each 1 °C colder night LST multiplies the odds of a frost night by about 1.5.</p>
+          </div>
+        </section>
+        <section class="pp-step" data-s="whatif">
+          <div class="pp-card">
+            <h2>What if tonight is colder than usual?</h2>
+            <p>Make a clear night colder or warmer than each pixel's average winter night. The map shows the model's chance that a weather screen there would record air frost (below 0 °C).</p>
+            <div class="fw-player">
+              <span class="lab">Warmer</span>
+              <input type="range" id="fw-dt" min="-6" max="6" step="0.5" value="0" aria-label="Degrees colder (right) or warmer (left) than average">
+              <span class="lab">Colder</span>
+            </div>
+            <div class="fw-whatif"><b id="fw-dt-out">An average night</b><span id="fw-dt-share"></span></div>
+            <p class="pp-note">An illustration from the LST-only model, which puts the 50% point at a night LST of about 0.7 °C. Expect errors of about 3 °C at any one station.</p>
+          </div>
+        </section>
+        <section class="pp-step" data-s="ndvi">
+          <div class="pp-card">
+            <h2>Greenness can't show frost damage</h2>
+            <p>In 2020 I used MODIS NDVI to talk about frost damage. Re-checked: NDVI fell from June to August at every station in every winter, by about the same amount whether that winter was mild or harsh.</p>
+            <div class="fw-fig" id="fw-f-ndvi" style="height:220px" role="img" aria-label="Scatter of NDVI change against frost degree days"></div>
+            <p class="pp-note" id="fw-ndvi-note"></p>
+          </div>
+        </section>
+        <section class="pp-step" data-s="seam">
+          <div class="pp-card">
+            <h2>A flaw in the satellite record</h2>
+            <p>South of 30° S (the orange dashes) the MODIS tile has gaps on cold, clear nights that the northern tile doesn't. Those pixels get about 98 fewer usable nights, so the south looks about 7 points less frosty than it really is.</p>
+            <p>Drag the handle on the map: frost share on the left, usable nights on the right.</p>
+            <p class="pp-note">Values agree across the seam whenever both tiles have data, so the gap is in the source files. All nine stations are north of it.</p>
+          </div>
+        </section>
+        <section class="pp-step" data-s="next">
+          <div class="pp-card">
+            <h2>What I would use now</h2>
+            <ul class="fw-list">
+              <li><b>MODIS v6.1</b> LST from both Aqua (01:30) and Terra (22:30). The v6 files used here were retired in 2023.</li>
+              <li><b>Meteosat SEVIRI LST</b> every 15 minutes, to catch the real pre-dawn minimum.</li>
+              <li><b>VIIRS LST</b> for the years after MODIS.</li>
+              <li><b>SANLC 2022</b> and the <b>ESA WorldCereal</b> winter-cereal map, to keep the analysis on wheat fields.</li>
+              <li><b>ERA5-Land</b> hourly air temperature and the <b>ARC</b> station network, for far more than nine ground points.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+      <div class="pp-map" aria-label="Map of winter frost in the Free State">
+        <div class="pp-map-canvas"></div>
+        <div class="pp-legend" hidden></div>
+        <div class="fw-readout">Hover over the map</div>
+        <label class="fw-basemap"><input type="checkbox" id="fw-bm"> Basemap</label>
+        <div class="fw-swipe" hidden><div class="fw-handle" tabindex="0" role="slider" aria-label="Swipe between frost share and usable nights" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="pp-after" aria-labelledby="fw-how">
+        <div class="head"><div><h2 id="fw-how">How it works</h2></div></div>
+        <div class="prose">
+          <p><strong>Then (2020).</strong> Monthly composites of Aqua MODIS night LST (MYD11A1) and 16-day NDVI (MYD13A2), built in ArcMap, were compared with nine SAWS stations using logistic regression in SAS. The unit was the ten-year average for each calendar day, and the predictors included frost and growing degree days calculated from the station minimum temperature.</p>
+          <p><strong>Now (2026).</strong> Every MODIS file for June to August 2009–2018 (1,840 tiles) is read in QGIS with Python and GDAL and filtered on its night quality flags. Each real station-night (8,280, of which 5,936 were cloud-free) is matched to the next morning's SAWS minimum. A frost night is a screen minimum below 2 °C, as in the dissertation, with 0 °C as a check. Logistic models are tested by leaving out one station at a time and one year at a time, and odds ratios are reported as e<sup>β</sup> with their confidence intervals. The maps count, for each 1 km pixel, the share of usable nights with night LST below 0 °C.</p>
+          <p>Tilodi, S.P.L. (2020). <i>Detection of winter frost in cropland areas using MODIS-derived LST for the Free State Province, South Africa.</i> MSc research report, University of the Witwatersrand.</p>
+        </div>
+      </section>
+      <section aria-labelledby="fw-fix">
+        <div class="head"><div><h2 id="fw-fix">What changed, and what still limits it</h2></div></div>
+        <div class="prose">
+          <ul>
+            <li>Degree days are now floored at zero: frost degree days were counting warm nights, and the heating sum had its sign reversed.</li>
+            <li>Typing errors in the 2020 working sheets are gone, because everything is re-read from the raw SAWS extracts. One example: Welkom's maximum on 1 June 2009 had been entered as 31.5 °C instead of 18.2 °C. The station called "Verde" is Vrede.</li>
+            <li>Aqua passes at about 01:10, hours before the pre-dawn minimum, so LST understates how cold the night gets.</li>
+            <li>A 1 km pixel blends fields, slopes and hollows; stations sit from 2.1 °C colder (Warden) to 5.2 °C warmer (Fauresmith) than their pixels.</li>
+            <li>Nine stations are too few to separate terrain effects from where each station happens to stand.</li>
+          </ul>
+        </div>
+      </section>
+      <section aria-labelledby="fw-src">
+        <div class="head"><div><h2 id="fw-src">Data</h2></div></div>
+        <div class="prose">
+          <ul>
+            <li>MODIS/Aqua Land Surface Temperature and Emissivity Daily (MYD11A1) and Vegetation Indices 16-Day (MYD13A2), Collection 6, 1 km, NASA LP DAAC.</li>
+            <li>Daily minimum and maximum temperatures, South African Weather Service. Shown here only as aggregates.</li>
+            <li>District municipal boundaries, Municipal Demarcation Board.</li>
+          </ul>
+        </div>
+        <p><a class="btn btn-solid" href="https://github.com/seabilwe/frost-watch-za">Code on GitHub</a> <a class="btn btn-line" href="/gallery/">Back to the gallery</a></p>
+      </section>
+      <!--SITE-FOOTER-->
+    </div>

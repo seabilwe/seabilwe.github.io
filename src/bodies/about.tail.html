@@ -1,0 +1,19 @@
+<script>
+(function(){
+  var rows=document.querySelectorAll('.meter');
+  if(!rows.length) return;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    },{threshold:.35});
+    rows.forEach(function(r){io.observe(r);});
+  } else { rows.forEach(function(r){r.classList.add('is-in');}); }
+  rows.forEach(function(r){
+    var btn=r.querySelector('.meter-head');
+    btn.addEventListener('click',function(){
+      var open=r.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+})();
+</script>

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { body, PROJECTS } from '../site';
+const b = body('index');
+// Projects with `featured: true` in src/content/projects/ appear here.
+const featured = PROJECTS.filter((p) => p.featured).slice(0, 3);
+---
+<Base nav="home" head={b.head} body={b.body} tail={b.tail}>
+  <section aria-labelledby="lab-h">
+    <div class="head">
+      <div><h2 id="lab-h">From the Spatial Lab</h2><p>Personal research projects: models, analyses and interactive maps.</p></div>
+      <a href="/lab/">All projects</a>
+    </div>
+    <ul class="map-cards">
+      {featured.map((p) => <ProjectCard p={p} showArea />)}
+    </ul>
+  </section>
+</Base>

@@ -4,45 +4,92 @@ GIS and Earth Observation · Capacity building · Geospatial data governance · 
 
 Live site: [seabilwe.github.io](https://seabilwe.github.io)
 
+Built with [Astro](https://docs.astro.build/) and published to GitHub Pages by GitHub Actions.
+
 ## Structure
 
 ```
-index.html            Home: hero, globe, skills overview, selected work
-about.html            Bio, photo carousel, experience and education timeline
-work.html             Projects, talks and a map of where the work has been
-skills.html           Skill groups and the projects behind them
-blogs.html            Writing, talks and the maps gallery
-map-population.html   Interactive "Where the World Lives, 2025" map
-map-who-holds-the-tap.html  "Who Holds the Tap?" Africa shared-rivers map series
-map-re-site-za.html   "RE-SITE ZA" Northern Cape solar suitability map series
-map-zimbabwe-national-parks.html  Zoomable Zimbabwe national parks map
-map-frost-watch-za.html  "FROST-WATCH ZA" Free State winter frost story map (MSc re-run)
-assets/js/frost-watch.js, assets/css/frost-watch.css  Its story, charts and pixel read-outs; data in assets/maps/frost-watch-za/
-assets/js/story-map.js, assets/css/story-map.css  Interactive theme viewer, zoomable map and sheet carousel
-assets/maps/          Web layers for the interactive maps (theme images, click data, GeoJSON)
-maps.html             Redirects to the maps gallery on blogs.html
-contact.html          Formspree contact form
-license.html          Usage terms and citation guide
-assets/css/site.css   One stylesheet for every page ("Survey Sheet" brand)
-assets/js/            Shared behaviour, globe and project map
-assets/img/           Logo mark, favicon, contour band, photos and thumbnails
-assets/images/        Portrait and full-size map images
-population-map.*      Leaflet code for the population map
-tiles/, data/         Tiles and cities for the population map
+src/
+  site.ts                 Menu, footer, subject areas, project types, catalogue loader
+  layouts/Base.astro      The frame every page shares: head, top bar, sidebar, footer
+  components/ProjectCard.astro   One project card
+  content/projects/       One .md record per project (the catalogue)
+  bodies/                 Page HTML carried over from the old site (head/body/tail per page)
+  pages/                  Routes: /, /about/, /work/, /lab/, /gallery/, /writing/, /contact/, /usage/
+    projects/[slug].astro   Every Spatial Lab project page
+    gallery/[slug].astro    Every Map Gallery page
+    [old].html.ts           Forwarding pages for the old addresses (list in src/redirects.ts)
+public/
+  assets/                 Shared CSS, JS, brand images and map libraries (vendor/)
+  projects/<slug>/        Everything one project needs: data, tiles, images, its own JS and CSS
+  robots.txt
+```
+
+Code used by more than one project (for example `story-map.js`, `geoready.css`) stays in `public/assets/`.
+Code used by one project lives in that project's folder.
+
+## Site sections
+
+| Menu | Address | What goes there |
+|---|---|---|
+| Spatial Lab | `/lab/` | Models, analyses, interactive apps, story maps, tools, databases |
+| Map Gallery | `/gallery/` | Map series and cartography, plus the maps from Lab projects |
+| Writing & talks | `/writing/` | Articles and talks |
+
+Lab subjects: `energy`, `water`, `conservation`, `urban`, `data`.
+Types: `model`, `analysis`, `app`, `story`, `tool`, `database`, `series`, `map`.
+
+## Adding a project
+
+1. Put its files in `public/projects/<slug>/` (data, images, `thumb.jpg`, any JS or CSS of its own).
+2. Add `src/content/projects/<slug>.md` with its card details:
+
+```yaml
+---
+title: "LITHO ZA"
+subtitle: "a geological and environmental atlas"
+section: "lab"            # lab or gallery
+area: "conservation"      # lab only: energy, water, conservation, urban, data
+type: "story"
+status: "live"            # live, preview or development
+topic: "Story map · Structural and environmental geology"
+summary: "One or two sentences for the card."
+thumb: "/projects/litho-za/thumb.jpg"
+alt: "What the thumbnail shows"
+href: "/projects/litho-za/"
+cta: "Explore the project"
+order: 160                # position in lists
+featured: false           # true = shown on the home page (first three)
+inGallery: false          # true = its maps also appear in the Map Gallery
+repo: "https://github.com/seabilwe/litho-za"
+---
+```
+
+The Lab, Gallery, home page and filters update from this record. The build stops with a clear message if a required field is missing or a subject or type is misspelt.
+
+For the project's own page, add `src/bodies/projects/<slug>.head.html` (title, meta tags, CSS links),
+`.body.html` (the page content, starting `<div class="wrap">`, with `<!--BREADCRUMB:topic-->` at the top of the page header and `<!--SITE-FOOTER-->` before the closing `</div>`) and `.tail.html` (scripts). Copy an existing project's three files as a starting point.
+
+## Local preview
+
+Needs Node.js 22.23 or newer.
+
+```bash
+npm install
+npm run dev        # http://localhost:4321, reloads as you edit
+npm run build      # writes the finished site to dist/
+npm run preview    # serves dist/ to check the build
 ```
 
 ## Deploy
 
-GitHub Pages builds the live site directly from `main`, so merging to `main` publishes it.
+Every push to `main` runs `.github/workflows/deploy.yml`: it builds the site and publishes `dist/` to GitHub Pages.
+Pull requests build only, so a broken change shows up before it is merged.
+GitHub Pages must be set to **Settings ▸ Pages ▸ Source: GitHub Actions**.
 
-The workflows in `.github/workflows/` publish production, staging and PR previews to the `gh-pages` branch. While the Pages source is `main`, the staging and preview links return 404. To use them, set the Pages source to `gh-pages`.
+The site as it was before the December 2026 restructure is commit `9c2d169` on `main`.
 
-## Local preview
+## Large files
 
-```bash
-python -m http.server 4000
-```
-
-## Adding a page
-
-Copy an existing page, rename it, change the title, h1 and intro, and add it to the nav block on every page.
+Keep single files under about 10 MB where possible. Larger rasters and PMTiles can move to external storage
+(such as Cloudflare R2) later; GitHub release downloads do not support the range requests PMTiles needs.

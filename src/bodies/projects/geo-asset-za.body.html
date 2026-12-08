@@ -1,0 +1,180 @@
+<div class="wrap">
+
+      <div data-geoasset data-base="/projects/geo-asset-za/data/" data-source="static">
+      <header class="page-head">
+        <!--BREADCRUMB:topic-->
+        <h1>GEO-ASSET ZA: a municipal asset database for Hatfield</h1>
+        <p class="lede">A PostgreSQL and PostGIS database for the roads, streetlights, water mains, stormwater, electricity network and community facilities of Hatfield, Hillcrest and Brooklyn in Tshwane. The work is in the database: its design, security, validation, audit trail, backups, performance and monitoring. The map and dashboard below are built on its read-only public views.</p>
+      </header>
+
+      <p class="ga-notice"><span><b>Real places, synthetic records.</b> Roads, facilities and other locations come from OpenStreetMap and the Municipal Demarcation Board. Most streetlights, all water mains and all hydrants were generated along the real roads, and every condition grade, inspection, work order and cost is synthetic. Nothing here describes the actual state of City of Tshwane infrastructure.</span></p>
+
+      <section aria-labelledby="ga-glance">
+        <div class="head"><div><h2 id="ga-glance">At a glance</h2></div></div>
+        <ul class="stat-row">
+          <li class="stat"><b>11,879</b><span>assets in one register: points, lines and areas, each checked against its asset type by trigger.</span></li>
+          <li class="stat"><b>115,958</b><span>inspections and work orders from 2019 to October 2026, all passing the same validation rules as live data.</span></li>
+          <li class="stat"><b>56 tests</b><span>prove the integrity rules, every role's permissions, the import pipeline and the API, on every push.</span></li>
+          <li class="stat"><b>3.5 s</b><span>to restore the latest backup into a new database and pass all seven recovery checks.</span></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="ga-explore" class="ga-workspace">
+        <div class="head"><div><h2 id="ga-explore">Explore the project</h2><p>Choose a view. The map and dashboard read the database's public views (snapshot of 2026-10-30); the other two show how it is built and run.</p></div></div>
+        <div class="ga-views" role="tablist" aria-label="Project views">
+          <button type="button" role="tab" id="tab-map" aria-controls="view-map" aria-selected="true" data-view="map"><span>01</span>Map</button>
+          <button type="button" role="tab" id="tab-dashboard" aria-controls="view-dashboard" aria-selected="false" tabindex="-1" data-view="dashboard"><span>02</span>Dashboard</button>
+          <button type="button" role="tab" id="tab-design" aria-controls="view-design" aria-selected="false" tabindex="-1" data-view="design"><span>03</span>Database design</button>
+          <button type="button" role="tab" id="tab-admin" aria-controls="view-admin" aria-selected="false" tabindex="-1" data-view="admin"><span>04</span>Administration</button>
+        </div>
+
+        <div class="ga-view" id="view-map" role="tabpanel" aria-labelledby="tab-map">
+          <div class="ga-explorer">
+            <div class="ga-controls"></div>
+            <div class="ga-body">
+              <div class="ga-map" aria-label="Interactive map of the asset register"></div>
+              <aside class="ga-panel" aria-live="polite"></aside>
+            </div>
+          </div>
+        </div>
+
+        <div class="ga-view" id="view-dashboard" role="tabpanel" aria-labelledby="tab-dashboard" hidden>
+          <div class="ga-dashboard">
+          <ul class="ga-kpis"></ul>
+          <div class="ga-panels">
+            <div class="ga-card ga-condition">
+              <h3>Condition by asset type</h3>
+              <p>Latest inspection grade, as a share of each asset type. Hover for counts.</p>
+              <div class="ga-legend-top"></div>
+              <div class="ga-bars"></div>
+              <details><summary>Show as a table</summary><div class="table-wrap ga-table"></div></details>
+            </div>
+            <div class="ga-card ga-spend">
+              <h3>Maintenance spend per year</h3>
+              <p>Actual costs of completed work. 2019–20 clear an existing backlog; *2026 is January to October.</p>
+              <div class="ga-legend-top"></div>
+              <div class="ga-chart"></div>
+              <details><summary>Show as a table</summary><div class="table-wrap ga-table"></div></details>
+            </div>
+            <div class="ga-card">
+              <h3>Work orders finished on time</h3>
+              <p>Completed work orders finished by their target date (1 to 90 days by priority).</p>
+              <div class="ga-bars ga-performance"></div>
+            </div>
+            <div class="ga-card ga-card-wide">
+              <h3>Highest-risk assets</h3>
+              <p>Risk score = condition grade × criticality, plus 2 past design life and 1 if an inspection is overdue (<code>operations.maintenance_priority_summary</code>).</p>
+              <div class="table-wrap ga-priorities" data-rows="6"></div>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <div class="ga-view" id="view-design" role="tabpanel" aria-labelledby="tab-design" hidden>
+          <div class="ga-design">
+            <div class="ga-design-text">
+        <ul class="ga-schemas">
+          <li><code>reference</code>Wards, asset classes and types with design life, inspection interval, criticality and unit cost; condition grades, priorities, defects.</li>
+          <li><code>assets</code>One register table for every asset, plus six detail tables (streetlights, roads, water, electrical, stormwater, facilities).</li>
+          <li><code>maintenance</code>Inspections, work orders, activities and planned and actual costs.</li>
+          <li><code>staging</code>Incoming batches as raw text, 13 validation rules and a rejection log.</li>
+          <li><code>audit</code>Every insert, update and delete, with the fields that changed, written by trigger.</li>
+          <li><code>operations · api · admin</code>Reporting views, the public read-only views, and migrations, backups and monitoring.</li>
+        </ul>
+        <div class="prose">
+          <h3>Design decisions</h3>
+          <ul>
+            <li><strong>One register, many asset types.</strong> Shared columns live in one table; type-specific attributes in 1:1 detail tables. Inspections and work orders reference one parent, whatever the asset.</li>
+            <li><strong>One geometry column, checked by trigger.</strong> A road must be a line and a streetlight a point; the trigger compares the geometry with the asset type, assigns the ward from the location and generates the asset code.</li>
+            <li><strong>Derived values are never stored.</strong> Length, area, age, latest condition and replacement value are calculated in views, so they cannot disagree with the geometry and the history.</li>
+            <li><strong>The database enforces the rules.</strong> Constraints and triggers reject an asset outside the study area, an inspection before installation, a poor grade without a defect, a negative cost or a completed work order without a date, whatever program sends it.</li>
+            <li><strong>Assets with a history are never deleted.</strong> They are decommissioned; foreign keys refuse the delete.</li>
+          </ul>
+        </div>
+            </div>
+            <div>
+        <figure class="ga-erd">
+          <div class="ga-erd-scroll" tabindex="0" aria-label="Entity relationship diagram, scroll to explore"><img src="/projects/geo-asset-za/img/erd.svg" alt="Entity relationship diagram of the reference, assets, maintenance, staging and audit schemas" loading="lazy" width="2138" height="2856"></div>
+          <figcaption><span>Entity relationship diagram: 28 tables in five schemas. Scroll inside the frame to move around it.</span><a href="/projects/geo-asset-za/img/erd.svg" target="_blank" rel="noopener">Open full size</a></figcaption>
+        </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="ga-view" id="view-admin" role="tabpanel" aria-labelledby="tab-admin" hidden>
+          <p class="ga-viewnote">Results from the scripts in the repository, read from the database's own logs when this snapshot was exported.</p>
+        <div class="ga-evidence ga-ev">
+          <div class="ga-card">
+            <h3>Backup and recovery <small>restore test</small></h3>
+            <p>Nightly <code>pg_dump</code> with a logged SHA-256 checksum. Weekly, and on every push, the newest backup is restored into a new database and checked.</p>
+            <div class="ga-restore"></div>
+          </div>
+          <div class="ga-card">
+            <h3>Security <small>8 roles</small></h3>
+            <p>Least privilege, tested by logging in as each role and trying what it should not be able to do.</p>
+            <ul class="ga-roles">
+              <li><b>Public web app</b> <span>reads the <code>api</code> views only, in read-only sessions with a 5 s timeout.</span></li>
+              <li><b>Field inspector</b> <span>records inspections in their own name only (row-level security) and may change an asset's status column, nothing else.</span></li>
+              <li><b>Infrastructure manager</b> <span>edits assets and maintenance, cannot delete an asset or touch the audit log.</span></li>
+              <li><b>Analyst</b> <span>reads reporting views, never base tables. <b>Import process</b> loads staging only.</span></li>
+              <li><b>Monitor</b> <span>reads health statistics and no asset data. No object is granted to <code>PUBLIC</code>.</span></li>
+            </ul>
+            <p class="ga-note" style="margin-top:.8rem">Writing the tests found two real gaps: a function left executable by everyone, and session limits that PostgreSQL does not inherit through group roles. Both are fixed and now tested.</p>
+          </div>
+          <div class="ga-card">
+            <h3>Performance <small>GiST, KNN, CLUSTER</small></h3>
+            <p>Median of 7 warm runs on 2,000,000 synthetic points, measured with <code>EXPLAIN (ANALYZE, BUFFERS)</code>.</p>
+            <div class="table-wrap ga-bench"></div>
+            <p class="ga-note" style="margin-top:.7rem">A spatial index made the selective queries hundreds to thousands of times faster, but made a very large box (two thirds of all rows) slower until the table was clustered on the index. Casting the column to geography hides it from the index.</p>
+          </div>
+          <div class="ga-card">
+            <h3>Monitoring <small>health check</small></h3>
+            <p>One view, ten metrics with thresholds, read by a monitoring role that cannot see asset data.</p>
+            <div class="table-wrap ga-health"></div>
+          </div>
+          <div class="ga-card">
+            <h3>Data quality <small>staging pipeline</small></h3>
+            <p>Every row is loaded as text, checked against 13 rules and promoted one row at a time, so a bad row is logged instead of stopping the batch.</p>
+            <div class="ga-imports"></div>
+            <p class="ga-note" style="margin-top:.6rem">The rejected rows were road and stream pieces whose representative point fell just outside the study area after the ward boundary was simplified: a genuine edge case, caught.</p>
+          </div>
+          <div class="ga-card">
+            <h3>Versioned schema <small>15 migrations</small></h3>
+            <p>Each migration is applied once and recorded with a checksum; an edited migration stops the runner. Holds <span class="ga-counts"></span>.</p>
+            <ul class="ga-migrations"></ul>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="ga-method">
+        <div class="head"><div><h2 id="ga-method">Method</h2></div></div>
+        <div class="prose">
+          <p>The study area is wards 56, 82 and 92 of the City of Tshwane on the Municipal Demarcation Board's 2026 boundaries (28&nbsp;km²). OpenStreetMap features were downloaded with the Overpass API on 2026-11-14 and turned into import files: road segments split at 400&nbsp;m, traffic signal nodes grouped into junctions, culverts placed where watercourses cross roads. Streetlights were added along the roads at 30 to 45&nbsp;m spacing where OpenStreetMap has none, water mains alongside the roads and hydrants every 180&nbsp;m along the mains.</p>
+          <p>Every file went through the staging pipeline as the import role, which has no direct access to the register. A Python generator then simulated seven years of maintenance per asset: deterioration with age, random failures at type-specific rates, routine inspections at each type's interval, work orders with realistic delays and a backlog, preventive stormwater clean-outs and close-out inspections after repairs. The generated records were loaded with the validation triggers switched on.</p>
+          <p>Everything runs from one command with Docker Compose: PostgreSQL&nbsp;16 with PostGIS&nbsp;3.4, a bootstrap that builds the database from nothing, a read-only FastAPI service, and a scheduler for backups, restore tests, reporting refreshes and health checks. GitHub Actions rebuilds the database, runs the tests and proves a backup can be restored on every push. This page reads a static export of the same <code>api</code> views.</p>
+          <h3>Limits</h3>
+          <ul>
+            <li>The attributes and maintenance history are simulated; they show what the database can do, not the state of the network.</li>
+            <li>Facilities are treated as municipal for the demonstration; their real operators were not checked.</li>
+            <li>Backups are logical dumps, so recovery is to the last nightly backup. Point-in-time recovery would need WAL archiving, described in the recovery runbook.</li>
+          </ul>
+        </div>
+        <p class="ga-links"><a class="btn btn-solid" href="https://github.com/seabilwe/geo-asset-za">Code and documentation on GitHub</a><a class="btn btn-line" href="https://github.com/seabilwe/geo-asset-za/blob/main/documentation/recovery_procedures.md">Recovery runbook</a><a class="btn btn-line" href="https://github.com/seabilwe/geo-asset-za/blob/main/documentation/performance_report.md">Performance report</a></p>
+      </section>
+
+      <section aria-labelledby="ga-src">
+        <div class="head"><div><h2 id="ga-src">Data</h2></div></div>
+        <div class="prose">
+          <ul>
+            <li>Ward boundaries: Municipal Demarcation Board, wards 2026.</li>
+            <li>Roads, traffic signals, streetlights, facilities, watercourses, reservoirs and the electricity network: &copy; OpenStreetMap contributors (ODbL), snapshot of 2026-11-14.</li>
+            <li>Basemap: Esri World Light Gray Canvas (Esri, HERE, Garmin, &copy; OpenStreetMap contributors).</li>
+            <li>Synthetic streetlights, water mains, hydrants, attributes, inspections, work orders and costs: generated for this project with a fixed random seed.</li>
+          </ul>
+        </div>
+        <p><a class="btn btn-line" href="/gallery/">Back to the gallery</a></p>
+      </section>
+      </div>
+      <!--SITE-FOOTER-->
+    </div>

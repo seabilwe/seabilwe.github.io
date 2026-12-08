@@ -1,0 +1,74 @@
+<dialog class="case-dialog" aria-labelledby="case-dialog-title">
+  <button type="button" class="case-dialog-close" aria-label="Close">&times;</button>
+  <div class="case-dialog-art"></div>
+  <div class="case-dialog-body">
+    <span class="case-tag"></span>
+    <h2 id="case-dialog-title"></h2>
+    <span class="org"></span>
+    <span class="where"><span></span></span>
+    <div class="case-dialog-text"></div>
+    <p class="tools"></p>
+  </div>
+</dialog>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.filter button'), cases=document.querySelectorAll('.case'), count=document.querySelector('.count');
+  function apply(f){
+    var n=0;
+    cases.forEach(function(c){var show=f==='all'||c.dataset.tags.split(' ').indexOf(f)>-1;c.hidden=!show;if(show)n++;});
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f?'true':'false');});
+    count.textContent=n+(n===1?' project':' projects');
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.f);});});
+  apply('all');
+})();
+
+(function(){
+  var dlg=document.querySelector('.case-dialog');
+  if(!dlg) return;
+  var art=dlg.querySelector('.case-dialog-art'), tag=dlg.querySelector('.case-tag'),
+      title=dlg.querySelector('#case-dialog-title'), org=dlg.querySelector('.org'),
+      where=dlg.querySelector('.where span'), text=dlg.querySelector('.case-dialog-text'),
+      tools=dlg.querySelector('.tools');
+  function open(li){
+    var tpl=li.querySelector('.case-full'), card=li.querySelector('.case-card');
+    var srcArt=card.querySelector('.case-art');
+    art.innerHTML=srcArt.innerHTML;
+    art.dataset.art=srcArt.dataset.art;
+    art.className='case-dialog-art'+(srcArt.classList.contains('is-photo')?' is-photo':'');
+    tag.textContent=card.querySelector('.case-tag').textContent;
+    title.textContent=tpl.dataset.title;
+    org.innerHTML=tpl.dataset.org;
+    where.textContent=tpl.dataset.where;
+    text.innerHTML=tpl.innerHTML;
+    tools.innerHTML=tpl.dataset.tools;
+    tools.hidden=!tpl.dataset.tools;
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+    dlg.querySelector('.case-dialog-close').focus();
+  }
+  document.querySelectorAll('.case').forEach(function(li){
+    li.querySelector('.case-card').addEventListener('click',function(e){
+      if(e.target.closest('a')) return;
+      open(li);
+    });
+  });
+  dlg.querySelector('.case-dialog-close').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+})();
+window.MAP_ON=["South Africa","Nigeria","Ethiopia","Italy","Dominica","Somalia","Benin","Japan"];
+window.MAP_PINS=[
+ ["Johannesburg, South Africa","Home base. Kartoza GIS Academy, the GDSC schools certificate and teacher training.",28.004,-26.179],
+ ["Pretoria, South Africa","SDI governance, metadata and catalogue training with DALRRD.",28.218,-25.731],
+ ["Polokwane, South Africa","Waterberg Biosphere Reserve SEMP: biodiversity mapping and remote sensing.",29.450,-23.892],
+ ["Cape Town, South Africa","Field and mobile data collection training, GISSA Western Cape.",18.482,-33.979],
+ ["Abuja, Nigeria","Energy Modelling Platform: geospatial data for energy access planning.",7.256,9.057],
+ ["Benin City, Nigeria","Geospatial data management training for energy access modelling.",5.626,6.339],
+ ["Jimma, Ethiopia","Energy Modelling Platform training for energy planners.",36.838,7.678],
+ ["Trieste, Italy","Energy Modelling Platform event: course delivery and facilitation.",13.650,45.600],
+
+ ["Roseau, Dominica","New national map series, and QGIS, PostGIS and GeoNode training.",-61.388,15.299],
+ ["Hiroshima, Japan","FOSS4G 2026: Training Without Barriers, lessons for building geospatial capacity.",132.459,34.385]
+];
+</script>
+<script src="/assets/js/world.js"></script>
+<script src="/assets/js/map.js"></script>

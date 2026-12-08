@@ -1,0 +1,45 @@
+---
+// Spatial Lab: every research project, grouped by subject, filterable by subject and type.
+// Cards come from src/content/projects/*.md (section: lab).
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { PROJECTS, AREAS, TYPES, COLLECTIONS } from '../../site';
+
+const lab = PROJECTS.filter((p) => p.section === 'lab');
+const types = Object.keys(TYPES).filter((t) => lab.some((p) => p.type === t));
+const groups = AREAS.map((a) => ({ ...a, items: lab.filter((p) => p.area === a.key) })).filter((g) => g.items.length);
+---
+<Base nav="lab" title="Spatial Lab, Seabilwe Tilodi" description="Personal geospatial research projects by Seabilwe Tilodi: models, spatial analyses, interactive maps and data engineering, mostly in South Africa.">
+  <header class="page-head">
+    <h1>Spatial Lab</h1>
+    <p class="lede">Models, analyses, interactive maps and data tools I build in my own time, mostly about South Africa. Each one keeps its method, data sources and limits on its page.</p>
+    <p class="page-note">Personal projects, built with open data. Not affiliated with or endorsed by my employer or by the organisations whose data and tools I use.</p>
+  </header>
+
+  <div class="lab-filters" data-lab-filters hidden>
+    <div class="lab-filter" role="group" aria-label="Subject">
+      <button type="button" data-filter="area" data-value="" aria-pressed="true">All subjects</button>
+      {groups.map((g) => <button type="button" data-filter="area" data-value={g.key} aria-pressed="false">{g.label}</button>)}
+    </div>
+    <div class="lab-filter" role="group" aria-label="Type">
+      <button type="button" data-filter="type" data-value="" aria-pressed="true">Any type</button>
+      {types.map((t) => <button type="button" data-filter="type" data-value={t} aria-pressed="false">{TYPES[t]}</button>)}
+    </div>
+    <p class="lab-count" aria-live="polite"></p>
+  </div>
+
+  {groups.map((g) => (
+    <section class="lab-area" data-area={g.key} aria-labelledby={`area-${g.key}`}>
+      <div class="head"><div><h2 id={`area-${g.key}`}>{g.label}</h2></div></div>
+      {g.key === 'energy' && (
+        <p class="lab-collection">GeoReady, Heat Load and Grid Reach form the <a href={COLLECTIONS['open-energy-geohub'].href}>{COLLECTIONS['open-energy-geohub'].title}</a> collection.</p>
+      )}
+      <ul class="map-cards">
+        {g.items.map((p) => <ProjectCard p={p} />)}
+      </ul>
+    </section>
+  ))}
+  <p class="lab-empty" hidden>Nothing matches both filters yet. <button type="button" class="btn btn-line" data-lab-reset>Show everything</button></p>
+
+  <script is:inline src="/assets/js/lab-filter.js" slot="tail"></script>
+</Base>
