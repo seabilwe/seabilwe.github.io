@@ -2,9 +2,10 @@
 
 GIS and Earth Observation · Capacity building · Geospatial data governance · Open source
 
-Live site: [seabilwe.github.io](https://seabilwe.github.io)
+Live site: [seabilwe.com](https://seabilwe.com)
 
-Built with [Astro](https://docs.astro.build/) and published to GitHub Pages by GitHub Actions.
+Built with [Astro](https://docs.astro.build/) and hosted on Cloudflare Workers, which builds and deploys every push to `main`.
+seabilwe.github.io now only forwards visitors to the same page on seabilwe.com (see `scripts/github-pages-forward.mjs`).
 
 ## Structure
 
@@ -83,15 +84,18 @@ npm run preview    # serves dist/ to check the build
 
 ## Deploy
 
-Every push to `main` runs `.github/workflows/deploy.yml`: it builds the site and publishes `dist/` to GitHub Pages.
-Pull requests build only, so a broken change shows up before it is merged.
-GitHub Pages must be set to **Settings ▸ Pages ▸ Source: GitHub Actions**.
+Every push to `main` is built and deployed by Cloudflare (Workers Builds) to seabilwe.com.
+Pull requests also get a Cloudflare preview link to check before merging.
+
+`.github/workflows/deploy.yml` builds every pull request too, and on `main` publishes seabilwe.github.io as a
+forwarding site (old links there go to the same page on seabilwe.com).
+GitHub Pages must stay set to **Settings ▸ Pages ▸ Source: GitHub Actions** so old links keep forwarding.
 
 The site as it was before the December 2026 restructure is commit `9c2d169` on `main`.
 
 ## Cloudflare (Workers)
 
-The site can also be served by Cloudflare Workers, alongside GitHub Pages until a custom domain is ready.
+The site is served by Cloudflare Workers at seabilwe.com (Cloudflare project `seabilwe-portfolio`).
 
 - `wrangler.jsonc` points Cloudflare at `dist/` (static files, served directly) and names the Worker `seabilwe-portfolio`.
 - `src/pages/[cloudflare].ts` writes `dist/_redirects` from `src/redirects.ts`, so old `.html` links get permanent (301) redirects.

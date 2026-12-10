@@ -1,5 +1,5 @@
 /*
- * "Where the World Lives, 2025" — Leaflet map for seabilwe.github.io
+ * "Where the World Lives, 2025" — Leaflet map for seabilwe.com
  *
  * Folder layout this script expects (relative to the page that loads it):
  *   tiles/pop2025/{z}/{x}/{y}.jpg   <- from QGIS "Generate XYZ tiles (Directory)"
@@ -20,7 +20,7 @@
 
   // Where the tiles and GeoJSON live. Empty = next to this page (normal use on the site).
   // For previews elsewhere, e.g. in Claude Design:
-  //   <div id="population-map" data-base="https://seabilwe.github.io/"></div>
+  //   <div id="population-map" data-base="https://seabilwe.com/"></div>
   const base = el.dataset.base || '';
 
   const map = L.map(el, {

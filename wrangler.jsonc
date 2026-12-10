@@ -16,9 +16,17 @@
     // /about/ style pages keep their trailing slash, as on GitHub Pages.
     "html_handling": "auto-trailing-slash"
   },
-  // Serve on the free <name>.<account>.workers.dev address until a custom
-  // domain is added in the Cloudflare dashboard.
+  // The site's addresses. www.seabilwe.com is sent on to seabilwe.com by a
+  // redirect rule on the seabilwe.com zone in the Cloudflare dashboard.
+  "routes": [
+    { "pattern": "seabilwe.com", "custom_domain": true },
+    { "pattern": "www.seabilwe.com", "custom_domain": true }
+  ],
+  // The free workers.dev address stays on as a backup.
   "workers_dev": true,
   "preview_urls": true,
+  // Needed for the preview links Cloudflare builds for pull requests
+  // (npx wrangler preview). Empty: previews use the settings above.
+  "previews": {},
   "observability": { "enabled": true }
 }

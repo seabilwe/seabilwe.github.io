@@ -1,6 +1,6 @@
-# seabilwe.github.io
+# seabilwe.com
 # Search engines are welcome to index the pages. Raw data and model files are
-# not for crawling: please ask for them (https://seabilwe.github.io/contact/).
+# not for crawling: please ask for them (https://seabilwe.com/contact/).
 
 # Crawlers that collect content for training AI models: please stay out.
 User-agent: GPTBot
