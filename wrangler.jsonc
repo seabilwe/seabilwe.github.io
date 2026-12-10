@@ -1,0 +1,24 @@
+// Cloudflare Workers settings for the portfolio site.
+// The site is static: Astro builds it into dist/, and Cloudflare serves those
+// files directly. The only code that runs is worker/index.js, and only for
+// PMTiles files, which need byte-range answers that static hosting does not give.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "seabilwe-portfolio",
+  "compatibility_date": "2026-12-10",
+  "main": "./worker/index.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/projects/**/*.pmtiles"],
+    // Unknown addresses get the site's own 404 page (src/pages/404.astro).
+    "not_found_handling": "404-page",
+    // /about/ style pages keep their trailing slash, as on GitHub Pages.
+    "html_handling": "auto-trailing-slash"
+  },
+  // Serve on the free <name>.<account>.workers.dev address until a custom
+  // domain is added in the Cloudflare dashboard.
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": { "enabled": true }
+}

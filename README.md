@@ -89,6 +89,20 @@ GitHub Pages must be set to **Settings ▸ Pages ▸ Source: GitHub Actions**.
 
 The site as it was before the December 2026 restructure is commit `9c2d169` on `main`.
 
+## Cloudflare (Workers)
+
+The site can also be served by Cloudflare Workers, alongside GitHub Pages until a custom domain is ready.
+
+- `wrangler.jsonc` points Cloudflare at `dist/` (static files, served directly) and names the Worker `seabilwe-portfolio`.
+- `src/pages/[cloudflare].ts` writes `dist/_redirects` from `src/redirects.ts`, so old `.html` links get permanent (301) redirects.
+- `public/_headers` adds basic security headers and long caching for `assets/vendor/`.
+- `worker/index.js` runs only for `.pmtiles` files. Cloudflare's static hosting does not answer byte-range requests, which PMTiles maps need, so the Worker returns the requested bytes itself. `scripts/pmtiles-sizes.mjs` records the file sizes it needs after each build.
+- Single files must stay under 25 MiB (Cloudflare's limit) and the site under 20,000 files on the free plan.
+
+Cloudflare dashboard settings (Workers & Pages ▸ Create ▸ Import a repository): build command `npm run build`, deploy command `npx wrangler deploy`.
+
+Test locally with `npm run build && npx wrangler dev`.
+
 ## Large files
 
 Keep single files under about 10 MB where possible. Larger rasters and PMTiles can move to external storage

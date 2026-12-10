@@ -5,3 +5,7 @@ dist/
 .env.*
 .DS_Store
 Thumbs.db
+
+# Written by scripts/pmtiles-sizes.mjs at build time
+worker/pmtiles-sizes.json
+.wrangler/
