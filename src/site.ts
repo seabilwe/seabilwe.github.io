@@ -1,7 +1,7 @@
 // Everything shared across pages lives here: the menu, the footer,
 // the project catalogue and the ported page bodies.
 
-export const SITE_URL = 'https://seabilwe.github.io';
+export const SITE_URL = 'https://seabilwe.com';
 export const CSS_VERSION = '20261208f';
 
 export type NavKey = 'home' | 'about' | 'work' | 'lab' | 'gallery' | 'writing' | 'contact' | '';

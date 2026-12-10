@@ -23,7 +23,7 @@
   if (ct && foot) {
     var kind = (document.querySelector('meta[name="dc.type"]') || {}).content || "Map";
     var year = (document.querySelector('meta[name="citation_publication_date"]') || {}).content || "2026";
-    var url = "https://seabilwe.github.io" + location.pathname;
+    var url = "https://seabilwe.com" + location.pathname;
     var cite = "Tilodi, S.P.L. (" + year + "). " + ct.content + " [" + kind + "]. " + url;
     var box = document.createElement("section");
     box.className = "cite";
