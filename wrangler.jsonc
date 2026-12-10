@@ -25,5 +25,8 @@
   // The free workers.dev address stays on as a backup.
   "workers_dev": true,
   "preview_urls": true,
+  // Needed for the preview links Cloudflare builds for pull requests
+  // (npx wrangler preview). Empty: previews use the settings above.
+  "previews": {},
   "observability": { "enabled": true }
 }
