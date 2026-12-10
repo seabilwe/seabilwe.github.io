@@ -1,6 +1,39 @@
 /* Shared behaviour for every page: footer year, email links, credit box,
    photo carousel and the Formspree contact form. */
 (function () {
+
+  /* Light and dark switch. With no saved choice the site follows the
+     device setting, including when it changes while the page is open. */
+  (function () {
+    var root = document.documentElement;
+    var media = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+    function saved() { try { return localStorage.getItem("theme"); } catch (e) { return null; } }
+    function label() {
+      var dark = root.getAttribute("data-theme") === "dark";
+      document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
+        b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        b.setAttribute("title", dark ? "Light mode" : "Dark mode");
+      });
+    }
+    function set(t, keep) {
+      root.setAttribute("data-theme", t);
+      if (keep) { try { localStorage.setItem("theme", t); } catch (e) {} }
+      label();
+      document.dispatchEvent(new CustomEvent("themechange", { detail: t }));
+    }
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        set(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+      });
+    });
+    if (media && media.addEventListener) {
+      media.addEventListener("change", function (e) {
+        var s = saved();
+        if (s !== "light" && s !== "dark") set(e.matches ? "dark" : "light", false);
+      });
+    }
+    label();
+  })();
   // The current menu item is marked when the page is built (src/layouts/Base.astro).
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
