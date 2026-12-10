@@ -6,4 +6,23 @@
 @media (max-width:1100px){.hero-grid{grid-template-columns:1fr;justify-items:start}}
 .hero h1{font-size:var(--step-4)}
 .hero p.more{color:var(--ink-soft);margin:1rem 0 0;max-width:36em}
+/* Satellite pass (home hero) */
+.eo{margin:0;display:grid;gap:.8rem;justify-items:center}
+.eo-stage{width:min(100%,460px);aspect-ratio:1;border-radius:var(--radius-lg);overflow:hidden;background:var(--paper);box-shadow:var(--lift-2)}
+.eo-map{display:block;width:100%;height:100%}
+.eo-lc{opacity:.92}
+[data-theme="dark"] .eo-lc{filter:brightness(.8) saturate(.95)}
+.eo-cont path{fill:none;stroke:var(--contour);stroke-width:.8;stroke-linejoin:round;opacity:.42}
+.eo-cont path.major{stroke-width:1.5;opacity:.62}
+.eo-rivers path{fill:none;stroke:var(--water);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.eo-swath{display:none}
+.eo-live .eo-swath{display:inline}
+.eo-band{fill:var(--water);opacity:.1}
+.eo-edge{stroke:var(--water);stroke-width:1;stroke-dasharray:4 4;opacity:.7}
+.eo-sat rect{fill:var(--ink)}.eo-sat .eo-panel{fill:var(--water)}
+.eo figcaption{display:grid;justify-items:center;gap:.35rem;font-size:.9rem;color:var(--ink-soft);text-align:center}
+.eo figcaption span{font-style:italic}
+.eo-key{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1rem;margin:0;padding:0;list-style:none}
+.eo-key li{display:flex;align-items:center;gap:.4rem}
+.eo-key i{width:11px;height:11px;border-radius:3px;flex:none}
 </style>
