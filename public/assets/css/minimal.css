@@ -95,3 +95,24 @@
 .map-pin::after{animation:none !important}
 .map-pin.home{box-shadow:inset 0 0 0 2px var(--sheet),inset 0 0 0 8px var(--ink)}
 @media (prefers-reduced-motion:no-preference){.map-pin.home::after{animation:ping 2.8s var(--ease) infinite !important}}
+
+/* Primary-looking buttons that got the soft fill above keep readable text */
+.ue-compare-btn,.cm-player button{color:var(--ink)}
+
+/* ---------- dark theme: panels and controls with fixed light colours ---------- */
+[data-theme="dark"]{
+  --soft:rgba(231,235,225,.08);
+  --soft-hover:rgba(231,235,225,.15);
+  --float:rgba(31,42,40,.94);
+}
+[data-theme="dark"] .pp-legend,[data-theme="dark"] .gr-maptools,[data-theme="dark"] .gr-key,
+[data-theme="dark"] .ue-legend,[data-theme="dark"] .fw-readout,[data-theme="dark"] .fw-basemap,
+[data-theme="dark"] .fl-root .maplibregl-ctrl-scale{background:var(--float)}
+[data-theme="dark"] .gr-page{--line:#8CBEE0}
+[data-theme="dark"] .sm-tabs button[aria-selected="true"] span,[data-theme="dark"] .ga-views button[aria-selected="true"] span{color:#7A4B26}
+[data-theme="dark"] .ga-chip[aria-pressed="true"] span{color:#4E5C58}
+[data-theme="dark"] .fw-seg button[aria-pressed=true],[data-theme="dark"] .fw-chips button[aria-pressed=true],[data-theme="dark"] .fw-player button{color:var(--paper)}
+[data-theme="dark"] .cm-note{background:#2B1F22;border-color:#55363C}
+[data-theme="dark"] .cm-note b{color:#E9A9B5}
+[data-theme="dark"] .ga-flag{background:#3A2A22;color:#F0B9A0}
+[data-theme="dark"] .ga-history em{color:#F0B9A0}
