@@ -1,0 +1,30 @@
+---
+// The private comment inbox. Cloudflare Access sits in front of this page and
+// /api/admin/, so only Seabilwe can open it. Nothing here is emailed.
+import Journal from '../../layouts/Journal.astro';
+---
+<Journal title="Inbox · Where? with Abi" noindex>
+<main id="top" class="j-main j-main-tight">
+  <div class="j-wrap ib" data-inbox>
+    <div class="ib-main">
+      <h1>Comments and questions</h1>
+      <p class="j-sub">Check in when it suits you. Nothing here is emailed to you.</p>
+      <div class="seg ib-tabs" role="group" aria-label="Show">
+        <button type="button" aria-pressed="true" data-status="waiting">Waiting <span data-count="waiting">0</span></button>
+        <button type="button" aria-pressed="false" data-status="published">Published <span data-count="published">0</span></button>
+        <button type="button" aria-pressed="false" data-status="hidden">Hidden <span data-count="hidden">0</span></button>
+        <button type="button" aria-pressed="false" data-status="spam">Spam <span data-count="spam">0</span></button>
+      </div>
+      <p class="ib-msg" role="status" data-msg>Loading…</p>
+      <ol class="ib-list" data-list></ol>
+    </div>
+    <aside class="ib-side">
+      <h2>Keeping your inbox quiet</h2>
+      <label class="ib-toggle"><span><strong>Hold posts that contain links</strong><small>Most spam has links. These wait here, marked.</small></span><input type="checkbox" data-hold-links checked></label>
+      <label class="ib-words"><strong>Blocked words</strong><small>Posts with any of these never show. Separate with commas.</small><textarea rows="3" data-blocked></textarea></label>
+      <button type="button" class="btn btn-solid" data-save-settings>Save</button>
+      <p class="ib-note">Readers’ pins don’t need you: they’re anonymous, city only, and go straight onto the map.</p>
+    </aside>
+  </div>
+</main>
+</Journal>

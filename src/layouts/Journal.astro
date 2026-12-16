@@ -3,8 +3,8 @@
 // the portfolio, but no sidebar: a centred editorial layout led by the globe wordmark.
 import { CSS_VERSION } from '../site';
 import { MARK_SVG, THEME_TOGGLE } from '../mark';
-interface Props { title?: string; description?: string; }
-const { title, description } = Astro.props;
+interface Props { title?: string; description?: string; noindex?: boolean; current?: 'home' | 'been' | ''; }
+const { title, description, noindex = false, current = '' } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en" class="journal">
@@ -13,6 +13,7 @@ const { title, description } = Astro.props;
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {title && <title>{title}</title>}
 {description && <meta name="description" content={description}>}
+{noindex && <meta name="robots" content="noindex, nofollow">}
 <script is:inline>
 /* Light or dark before the page paints: the visitor's saved choice, else their device setting */
 (function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();
@@ -31,7 +32,8 @@ const { title, description } = Astro.props;
     <a class="j-brand" href="/where/" aria-label="Where? with Abi, journal home"><img class="wm-light" src="/assets/img/where/where-logo-light.svg" alt="Where? with Abi" width="650" height="335"><img class="wm-dark" src="/assets/img/where/where-logo-dark.svg" alt="" width="650" height="335"></a>
     <nav class="j-nav" aria-label="Journal">
       <a href="/where/#notes">Field notes</a>
-      <a href="/where/#series">Series</a>
+      <a href="/where/#readers">Readers' map</a>
+      <a href="/where/been/" aria-current={current === 'been' ? 'page' : undefined}>Where I've been</a>
       <a href="/where/#about">About Abi</a>
     </nav>
     <div class="j-tools">
@@ -51,5 +53,6 @@ const { title, description } = Astro.props;
   </div>
 </footer>
 <script is:inline src={`/assets/js/site.js?v=${CSS_VERSION}`}></script>
+<script is:inline src={`/assets/js/journal.js?v=${CSS_VERSION}`}></script>
 </body>
 </html>

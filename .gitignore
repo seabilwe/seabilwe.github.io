@@ -9,3 +9,6 @@ Thumbs.db
 # Written by scripts/pmtiles-sizes.mjs at build time
 worker/pmtiles-sizes.json
 .wrangler/
+
+# Local Wrangler state (wrangler dev)
+.wrangler/

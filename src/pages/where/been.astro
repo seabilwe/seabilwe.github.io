@@ -1,0 +1,71 @@
+---
+// Where I've been: the series page with Seabilwe's own places on a map.
+// Places come from the talks and trips already in the portfolio; once an entry
+// is written for a place, its card and pin link to it.
+import Journal from '../../layouts/Journal.astro';
+import { ENTRIES, mapPosition } from '../../journal';
+
+const PLACES = [
+  { key: 'hiroshima', name: 'Hiroshima', when: 'FOSS4G 2026', line: 'The conference, the people, and the long way home.', lat: 34.39, lon: 132.46, work: { label: 'The article in Writing & talks', href: '/writing/' } },
+  { key: 'nigeria', name: 'Nigeria', when: 'EMP-N 2025', line: 'The Energy Modelling Platform for Nigeria.', lat: 9.06, lon: 7.49, work: { label: 'The article in Writing & talks', href: '/writing/' } },
+  { key: 'cape-town', name: 'Cape Town', when: 'GISSA Western Cape, December 2026', line: 'A field data workshop at the AGM.', lat: -33.92, lon: 18.42, side: 'left', work: { label: 'The workshop in Writing & talks', href: '/writing/' } },
+  { key: 'johannesburg', name: 'Johannesburg', when: 'Home base', line: 'Where every trip starts and ends.', lat: -26.2, lon: 28.04, side: 'right', work: { label: 'About me', href: '/about/' } },
+];
+const entries = ENTRIES.filter((e) => e.series === 'been');
+const entryFor = (name: string) => entries.find((e) => e.place === name);
+const places = PLACES.map((p) => ({ ...p, pos: mapPosition(p.lat, p.lon), entry: entryFor(p.name) }));
+const heart = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.4 3.6 4 7 4c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 15.4 12 20 12 20Z"/></svg>';
+const pin = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+---
+<Journal current="been" title="Where I’ve been: Where? with Abi" description="The places around Seabilwe Tilodi's talks and workshops, from FOSS4G 2026 in Hiroshima to a field data workshop in Cape Town.">
+<main id="top" class="j-main j-main-tight">
+  <div class="j-wrap j-stack">
+    <div class="sp-head">
+      <div class="sp-title">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/where/">Journal</a> › Where I’ve been</nav>
+        <div class="sp-h1"><span class="j-disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><h1>Where I’ve been</h1></div>
+        <p class="j-sub">The rooms, people and places around a talk or workshop. The talks themselves are in my portfolio; these are the stories around them.</p>
+      </div>
+      <span class="j-chip">Extends: <a href="/work/">Training and learning design</a></span>
+    </div>
+
+    <section class="pm" aria-label="Map of places" data-places>
+      <div class="rm-map">
+        <div class="rm-stage">
+          <img class="rm-world wm-light" src="/assets/img/where/world.svg" alt="World map with the places I’ve been" width="1000" height="487"><img class="rm-world wm-dark" src="/assets/img/where/world-dark.svg" alt="" width="1000" height="487">
+          {places.map((p, i) => (
+            <button type="button" class:list={['pm-pin', p.side && `pm-${p.side}`]} style={`left:${p.pos.left.toFixed(2)}%;top:${p.pos.top.toFixed(2)}%`} data-place={p.key} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`place-${p.key}`}>
+              <span class="pm-tag">{p.name}</span><Fragment set:html={pin} />
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="rm-panel">
+        {places.map((p, i) => (
+          <div class="pm-card" id={`place-${p.key}`} hidden={i !== 0}>
+            <p class="eyebrow">{p.when}</p>
+            <h2>{p.name}</h2>
+            <p>{p.line}</p>
+            {p.entry ? <a class="btn btn-solid" href={`/where/${p.entry.slug}/`}>Read the story</a> : <span class="j-soon">Story coming soon</span>}
+            <button type="button" class="like" data-like={`place:${p.key}`} aria-pressed="false" aria-label={`Like ${p.name}`}><Fragment set:html={heart} /><span>Like</span><span class="like-n">0</span></button>
+            <a class="pm-work" href={p.work.href}>{p.work.label} →</a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="entries-h">
+      <div class="j-head"><h2 id="entries-h">Entries in this series</h2></div>
+      <ul class="j-cards j-cards-sm">
+        {places.map((p) => (
+          <li class="j-card">
+            <p class="eyebrow">{p.when}</p>
+            <h3>{p.entry ? <a href={`/where/${p.entry.slug}/`}>{p.entry.title}</a> : p.name}</h3>
+            {!p.entry && <span class="j-soon">Coming soon</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</main>
+</Journal>

@@ -53,7 +53,6 @@ const cap = (s: Sheet) => `${s.code} · ${s.title}`;
                 <div class="carousel-ctrl"><button type="button" data-prev aria-label="Previous map sheet">&larr;</button><span class="carousel-count">1 / {s.length}</span><button type="button" data-next aria-label="Next map sheet">&rarr;</button></div>
               </div></div>
             </div>
-            <p class="gl-sum">{p.summary}</p>
             <a class="btn btn-solid gl-go" href={`${p.href}?from=gallery`}>Explore the project</a>
           </li>
         );

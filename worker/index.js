@@ -1,5 +1,6 @@
-// A small Worker that runs only for PMTiles files (see run_worker_first in
-// wrangler.jsonc). Every other page and file is served by Cloudflare directly.
+// A small Worker that runs only for /api/ (the journal's likes, pins and
+// comments, in api.js) and PMTiles files (see run_worker_first in wrangler.jsonc).
+// Every other page and file is served by Cloudflare directly.
 //
 // Why it is needed: PMTiles maps read a tile archive in small byte ranges
 // ("Range: bytes=…"). Cloudflare's static file hosting ignores that header and
@@ -7,11 +8,13 @@
 // file from the site's own assets and returns just the bytes that were asked for.
 
 import SIZES from './pmtiles-sizes.json';
+import { handleApi } from './api.js';
 
 const NOINDEX = 'noindex';
 
 export default {
   async fetch(request, env, ctx) {
+    if (new URL(request.url).pathname.startsWith('/api/')) return handleApi(request, env);
     const asset = await env.ASSETS.fetch(request);
     if (asset.status !== 200 || (request.method !== 'GET' && request.method !== 'HEAD')) {
       return asset;

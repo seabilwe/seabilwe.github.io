@@ -16,17 +16,9 @@ const featured = PROJECTS.filter((p) => p.featured).slice(0, 3);
       {featured.map((p) => <ProjectCard p={p} showArea />)}
     </ul>
   </section>
-  <section class="where-band" aria-labelledby="where-h">
-    <div class="wb-text">
-      <span class="wb-mark"><img src="/assets/img/where/where-logo-dark.svg" alt="Where? with Abi" width="650" height="335"></span>
-      <h2 id="where-h">Same maps, different questions.</h2>
-      <p>The portfolio shows how I work. The journal is where I wonder why places are the way they are: what I noticed, what surprised me, and what I learned along the way.</p>
-      <a class="btn btn-cream" href="/where/">Read the journal →</a>
-    </div>
-    <ul>
-      <li><small>Where I wonder</small><span>Why do certain neighbourhoods flood?</span></li>
-      <li><small>Where GIS meets…</small><span>Why are solar farms located where they are?</span></li>
-      <li><small>Where I map</small><span>What is beneath our feet?</span></li>
-    </ul>
-  </section>
+  <a class="where-strip" href="/where/" aria-label="Where? with Abi, my journal">
+    <img src="/assets/img/where/where-logo-dark.svg" alt="" width="650" height="335">
+    <p><strong>Behind the work</strong>The places, questions and lessons behind these projects, in my own words.</p>
+    <span class="btn btn-cream">Read the journal →</span>
+  </a>
 </Base>

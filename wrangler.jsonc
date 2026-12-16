@@ -1,7 +1,8 @@
 // Cloudflare Workers settings for the portfolio site.
 // The site is static: Astro builds it into dist/, and Cloudflare serves those
 // files directly. The only code that runs is worker/index.js, and only for
-// PMTiles files, which need byte-range answers that static hosting does not give.
+// /api/ (the journal's likes, readers' pins and comments) and PMTiles files,
+// which need byte-range answers that static hosting does not give.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "seabilwe-portfolio",
@@ -10,7 +11,7 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/projects/**/*.pmtiles"],
+    "run_worker_first": ["/api/*", "/projects/**/*.pmtiles"],
     // Unknown addresses get the site's own 404 page (src/pages/404.astro).
     "not_found_handling": "404-page",
     // /about/ style pages keep their trailing slash, as on GitHub Pages.
@@ -25,8 +26,28 @@
   // The free workers.dev address stays on as a backup.
   "workers_dev": true,
   "preview_urls": true,
-  // Needed for the preview links Cloudflare builds for pull requests
-  // (npx wrangler preview). Empty: previews use the settings above.
-  "previews": {},
-  "observability": { "enabled": true }
+  // Settings for the preview links Cloudflare builds for pull requests
+  // (npx wrangler preview). Previews don't inherit bindings, so they get their
+  // own copy of the journal database: test likes and pins never reach the live site.
+  "previews": {
+    "d1_databases": [
+      { "binding": "DB", "database_name": "where-journal-preview", "database_id": "18868a0b-a51f-4c5e-9562-93a7e1a38674" }
+    ],
+    "ratelimits": [
+      { "name": "WRITE_LIMIT", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } }
+    ],
+    "vars": { "ACCESS_TEAM_DOMAIN": "", "ACCESS_AUD": "" }
+  },
+  "observability": { "enabled": true },
+  // The journal's likes, readers' pins and comments (see worker/api.js).
+  "d1_databases": [
+    { "binding": "DB", "database_name": "where-journal", "database_id": "7ed4befa-3706-4f0d-a6f5-0911a4752aac" }
+  ],
+  // At most 10 likes, pins or comments a minute from one connection.
+  "ratelimits": [
+    { "name": "WRITE_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }
+  ],
+  // The comment inbox only opens behind Cloudflare Access. Fill these in once
+  // Access protects /where/inbox/ and /api/admin/ (team domain and the app's AUD tag).
+  "vars": { "ACCESS_TEAM_DOMAIN": "", "ACCESS_AUD": "" }
 }
