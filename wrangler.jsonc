@@ -26,9 +26,18 @@
   // The free workers.dev address stays on as a backup.
   "workers_dev": true,
   "preview_urls": true,
-  // Needed for the preview links Cloudflare builds for pull requests
-  // (npx wrangler preview). Empty: previews use the settings above.
-  "previews": {},
+  // Settings for the preview links Cloudflare builds for pull requests
+  // (npx wrangler preview). Previews don't inherit bindings, so they get their
+  // own copy of the journal database: test likes and pins never reach the live site.
+  "previews": {
+    "d1_databases": [
+      { "binding": "DB", "database_name": "where-journal-preview", "database_id": "18868a0b-a51f-4c5e-9562-93a7e1a38674" }
+    ],
+    "ratelimits": [
+      { "name": "WRITE_LIMIT", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } }
+    ],
+    "vars": { "ACCESS_TEAM_DOMAIN": "", "ACCESS_AUD": "" }
+  },
   "observability": { "enabled": true },
   // The journal's likes, readers' pins and comments (see worker/api.js).
   "d1_databases": [
