@@ -1,0 +1,81 @@
+---
+// One journal entry. Written in src/content/journal/<slug>.md.
+import Journal from '../../layouts/Journal.astro';
+import { ENTRIES, SERIES_NAMES, CAPABILITIES, type Entry } from '../../journal';
+
+export function getStaticPaths() {
+  return ENTRIES.map((e) => ({ params: { slug: e.slug }, props: { e } }));
+}
+const { e } = Astro.props as { e: Entry };
+const i = ENTRIES.indexOf(e);
+const sameSeries = ENTRIES.filter((x) => x.series === e.series);
+const j = sameSeries.indexOf(e);
+const prev = sameSeries[j + 1];
+const next = sameSeries[j - 1];
+const cap = CAPABILITIES[e.capability];
+const seriesHref = e.series === 'been' ? '/where/been/' : '/where/#notes';
+const date = e.date.toLocaleDateString('en-ZA', { month: 'long', year: 'numeric' });
+const { Content } = e;
+const heart = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.4 3.6 4 7 4c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 15.4 12 20 12 20Z"/></svg>';
+const url = `https://seabilwe.com/where/${e.slug}/`;
+---
+<Journal title={`${e.title} · Where? with Abi`} description={e.summary}>
+<main id="top" class="j-main j-main-tight">
+  <article class="en">
+    <header class="en-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/where/">Journal</a> › <a href={seriesHref}>{SERIES_NAMES[e.series]}</a></nav>
+      <p class="eyebrow">{SERIES_NAMES[e.series]}</p>
+      <h1>{e.title}</h1>
+      <p class="en-meta">
+        {e.place && <a href={e.series === 'been' ? '/where/been/' : '#'}>{e.place}</a>}
+        <span>{date}</span>
+        <span class="j-chip">Extends: <a href={cap.href}>{cap.label}</a></span>
+      </p>
+    </header>
+    {e.image && <img class="en-img" src={e.image} alt="" width="1200" height="675">}
+    <div class="prose en-body"><Content /></div>
+
+    <div class="en-actions">
+      <button type="button" class="like like-lg" data-like={`entry:${e.slug}`} aria-pressed="false" aria-label="Like this entry"><Fragment set:html={heart} /><span>Like</span><span class="like-n">0</span></button>
+      <div class="en-share">
+        <span>Share</span>
+        <button type="button" class="btn" data-copy={url}>Copy link</button>
+        <a class="btn" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}>LinkedIn</a>
+        <a class="btn" href={`https://wa.me/?text=${encodeURIComponent(`${e.title} ${url}`)}`}>WhatsApp</a>
+      </div>
+    </div>
+
+    {e.work_href && (
+      <a class="en-work" href={e.work_href}>
+        <span><span class="eyebrow">The work behind this</span><strong>{e.work_label}</strong><small>In the portfolio</small></span>
+        <em>See the work →</em>
+      </a>
+    )}
+
+    <section class="cm" aria-labelledby="cm-h" data-comments={e.slug}>
+      <h2 id="cm-h">Comments and questions</h2>
+      <p class="j-sub">Comment, or ask me something about this entry. I answer questions here, so everyone can read the answer.</p>
+      <form class="cm-form" data-comment-form>
+        <div class="seg" role="group" aria-label="What are you posting?">
+          <button type="button" aria-pressed="true" data-kind="comment">Comment</button>
+          <button type="button" aria-pressed="false" data-kind="question">Ask about this entry</button>
+        </div>
+        <label>Name or nickname (optional)<input name="name" maxlength="40" autocomplete="nickname"></label>
+        <label><span data-text-label>Your comment</span><textarea name="text" rows="4" maxlength="1500" required></textarea></label>
+        <label class="cm-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="cm-row">
+          <span class="cm-note">No sign-up, no email. I read posts before they appear.</span>
+          <button type="submit" class="btn btn-solid" data-submit>Post comment</button>
+        </div>
+        <p class="cm-msg" role="status" data-msg></p>
+      </form>
+      <ol class="cm-list" data-list></ol>
+    </section>
+
+    <nav class="en-more" aria-label="More in this series">
+      {prev ? <a href={`/where/${prev.slug}/`}><small>← Previous</small><strong>{prev.title}</strong></a> : <span><small>← Previous</small><strong>Nothing earlier yet</strong></span>}
+      {next ? <a href={`/where/${next.slug}/`}><small>Next in {SERIES_NAMES[e.series]} →</small><strong>{next.title}</strong></a> : <span><small>Next in {SERIES_NAMES[e.series]} →</small><strong>Coming soon</strong></span>}
+    </nav>
+  </article>
+</main>
+</Journal>

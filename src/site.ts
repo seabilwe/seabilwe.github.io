@@ -2,7 +2,7 @@
 // the project catalogue and the ported page bodies.
 
 export const SITE_URL = 'https://seabilwe.com';
-export const CSS_VERSION = '20261216c';
+export const CSS_VERSION = '20261216d';
 
 export type NavKey = 'home' | 'about' | 'work' | 'lab' | 'gallery' | 'writing' | 'contact' | '';
 
@@ -136,3 +136,11 @@ export function body(route: string): Body {
 export function hasBody(route: string): boolean {
   return `./bodies/${route}.body.html` in raw;
 }
+
+// A like button for a project or map page. Likes are anonymous (see worker/api.js).
+export function withLikeBar(html: string, key: string, label: string): string {
+  const heart = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.4 3.6 4 7 4c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 15.4 12 20 12 20Z"/></svg>';
+  const bar = `<div class="like-bar"><button type="button" class="like" data-like="${esc(key)}" aria-pressed="false" aria-label="Like ${esc(label)}">${heart}<span>Like</span><span class="like-n">0</span></button><span>Enjoyed this? A like tells me which work to keep building on.</span></div>\n      `;
+  return html.includes('<!--SITE-FOOTER-->') ? html.replace('<!--SITE-FOOTER-->', bar + '<!--SITE-FOOTER-->') : html + bar;
+}
+export const LIKES_SCRIPT = `<script src="/assets/js/journal.js?v=${CSS_VERSION}"></script>`;
