@@ -2,7 +2,7 @@
 // the project catalogue and the ported page bodies.
 
 export const SITE_URL = 'https://seabilwe.com';
-export const CSS_VERSION = '20261216b';
+export const CSS_VERSION = '20261216c';
 
 export type NavKey = 'home' | 'about' | 'work' | 'lab' | 'gallery' | 'writing' | 'contact' | '';
 

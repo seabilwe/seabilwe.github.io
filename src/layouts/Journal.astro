@@ -1,5 +1,5 @@
 ---
-// Where? with Abby: the journal side of seabilwe.com. Same palette and type as
+// Where? with Abi: the journal side of seabilwe.com. Same palette and type as
 // the portfolio, but no sidebar: a centred editorial layout led by the globe wordmark.
 import { CSS_VERSION } from '../site';
 import { MARK_SVG, THEME_TOGGLE } from '../mark';
@@ -28,11 +28,11 @@ const { title, description } = Astro.props;
 <a class="skip" href="#top">Skip to content</a>
 <header class="j-header">
   <div class="j-wrap j-header-row">
-    <a class="j-brand" href="/where/" aria-label="Where? with Abby, journal home"><img class="wm-light" src="/assets/img/where/where-wordmark.png" alt="Where? with Abby" width="536" height="331"><img class="wm-dark" src="/assets/img/where/where-wordmark-dark.png" alt="" width="536" height="331"></a>
+    <a class="j-brand" href="/where/" aria-label="Where? with Abi, journal home"><img class="wm-light" src="/assets/img/where/where-logo-light.svg" alt="Where? with Abi" width="650" height="335"><img class="wm-dark" src="/assets/img/where/where-logo-dark.svg" alt="" width="650" height="335"></a>
     <nav class="j-nav" aria-label="Journal">
       <a href="/where/#notes">Field notes</a>
       <a href="/where/#series">Series</a>
-      <a href="/where/#about">About Abby</a>
+      <a href="/where/#about">About Abi</a>
     </nav>
     <div class="j-tools">
       <nav class="site-switch" aria-label="Site">
@@ -46,7 +46,7 @@ const { title, description } = Astro.props;
 <slot />
 <footer class="j-footer">
   <div class="j-wrap j-footer-row">
-    <p>Where? with Abby is part of <a class="j-home" href="/"><Fragment set:html={MARK_SVG} />seabilwe.com</a></p>
+    <p>Where? with Abi is part of <a class="j-home" href="/"><Fragment set:html={MARK_SVG} />seabilwe.com</a></p>
     <p class="j-copy">&copy; 2026 Seabilwe P.L. Tilodi</p>
   </div>
 </footer>
