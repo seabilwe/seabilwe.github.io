@@ -1,0 +1,113 @@
+---
+import Journal from '../../layouts/Journal.astro';
+// Field notes in progress. Each links to the portfolio work it grew from.
+// When an entry is written, give it `href` and drop `soon`.
+const notes = [
+  { series: 'Where I wonder', q: 'Why do certain neighbourhoods flood?', line: 'Streams, slopes and where we chose to build: what a flood map shows that a weather forecast doesn’t.', img: '/assets/img/lab/water.jpg', alt: 'Flood exposure map: low-lying land along streams shaded blue, with homes and roads on it', project: { label: 'Flood Exposure', href: '/projects/flood-line-za/' } },
+  { series: 'Where I map', q: 'What is beneath our feet?', line: 'The rocks under a city decide more than you think: where water goes, what we mine, what we build on.', img: null, alt: '', project: null },
+  { series: 'Where GIS meets…', q: 'Why are solar farms located where they are?', line: 'Sunshine is only the start. Grid lines, land and slope quietly decide the rest.', img: '/assets/img/lab/energy.jpg', alt: 'Renewable energy site suitability map with grid lines and excluded areas', project: { label: 'Solar site suitability', href: '/projects/re-site-za/' } },
+];
+const twins = [
+  ['Flooding', 'Flood risk analysis methodology', 'Why do certain neighbourhoods flood?'],
+  ['Geology', 'Interactive geological map', 'What is beneath our feet?'],
+  ['Energy', 'Renewable energy suitability analysis', 'Why are solar farms located where they are?'],
+  ['Conferences', 'Professional achievements', 'Personal experiences and lessons'],
+  ['History', 'Historical mapping project', 'How geography shapes family histories'],
+  ['GIS', 'Technical demonstrations', 'Interesting things I discovered using GIS'],
+];
+const ic = {
+  pin: '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
+  map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6Z"/><path d="M9 4v14M15 6v14"/>',
+  learn: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+  idea: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/>',
+  going: '<path d="M4 19c3-6 6-2 9-7s4-6 7-7"/><path d="M15 5h5v5"/>',
+};
+const series = [
+  ['Where I’ve been', ic.pin, 'Places, field trips and conferences'],
+  ['Where GIS meets…', ic.layers, 'GIS in everyday life'],
+  ['Where I map', ic.map, 'The maps I make and why'],
+  ['Where I’m learning', ic.learn, 'Courses, tools and new skills'],
+  ['Where I wonder', ic.idea, 'Questions about places'],
+  ['Where I’m going', ic.going, 'What’s next', true],
+];
+---
+<Journal title="Where? with Abi: a geospatial career journal" description="Where? with Abi is Seabilwe Tilodi's personal geospatial career journal: the people, places, tools and ideas shaping a journey in GIS, remote sensing and data.">
+<section id="top" class="j-hero">
+  <div class="j-wrap j-hero-inner">
+    <span class="j-hero-mark"><img class="wm-light" src="/assets/img/where/where-logo-light.svg" alt="Where? with Abi" width="650" height="335"><img class="wm-dark" src="/assets/img/where/where-logo-dark.svg" alt="" width="650" height="335"></span>
+    <h1>Everything happens somewhere.</h1>
+    <p class="j-lede">A personal geospatial career journal: the people, places, tools and ideas shaping my journey in GIS, remote sensing, data and beyond.</p>
+    <p class="j-words">Maps · Places · Learning · Career · Discovery</p>
+    <svg class="j-journey" viewBox="0 0 320 60" width="320" height="60" fill="none" aria-hidden="true"><path d="M8 44c40-34 90-38 130-16s96 26 150-8" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M296 4c-6 0-11 5-11 11 0 8 11 19 11 19s11-11 11-19c0-6-5-11-11-11Z" fill="#BD704B"/><circle cx="296" cy="15" r="4" fill="#F1EEE5"/><circle cx="8" cy="44" r="4" fill="currentColor"/></svg>
+  </div>
+</section>
+
+<main class="j-main">
+  <div class="j-wrap j-stack">
+
+    <section id="notes" aria-labelledby="notes-h">
+      <div class="j-head">
+        <div><p class="eyebrow">Field notes</p><h2 id="notes-h">First entries, on the way</h2></div>
+        <p class="j-sub">The first notes are being written now. Each one starts from a project in my portfolio.</p>
+      </div>
+      <div class="j-notes">
+        {notes.map((n) => (
+          <article class="j-note">
+            <div class="j-note-media">
+            <span class="j-soon">Coming soon</span>
+            {n.img
+              ? <img src={n.img} alt={n.alt} loading="lazy" width="1200" height="750">
+              : <div class="j-note-blank" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><Fragment set:html={ic.layers} /></svg></div>}
+            </div>
+            <p class="eyebrow">{n.series}</p>
+            <h3>{n.q}</h3>
+            <p>{n.line}</p>
+            {n.project && <p class="j-note-foot"><a href={n.project.href}>The project behind it: {n.project.label} →</a></p>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="twin-h">
+      <div class="j-head j-head-col">
+        <p class="eyebrow">Two ways into the same map</p>
+        <h2 id="twin-h">The portfolio shows the method. The journal asks the question.</h2>
+        <p class="j-sub">Every journal entry links back to the professional work it grew from, and every project can point here for the story behind it.</p>
+      </div>
+      <div class="j-table-box">
+        <table class="j-twin">
+          <thead><tr><th scope="col">Topic</th><th scope="col">On the portfolio</th><th scope="col">In Where? with Abi</th></tr></thead>
+          <tbody>{twins.map(([t, p, w]) => <tr><th scope="row">{t}</th><td>{p}</td><td>{w}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="series" aria-labelledby="series-h">
+      <div class="j-head j-head-col">
+        <p class="eyebrow">Series</p>
+        <h2 id="series-h">Every story starts with where</h2>
+      </div>
+      <ul class="j-series">
+        {series.map(([name, icon, sub, warm]) => (
+          <li class={warm ? 'warm' : undefined}>
+            <span class="j-disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><Fragment set:html={icon} /></svg></span>
+            <span class="j-series-name">{name}</span>
+            <span class="j-series-sub">{sub}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="about" class="j-band" aria-labelledby="about-h">
+      <span class="j-band-mark"><img src="/assets/img/where/where-logo-dark.svg" alt="Where? with Abi" width="650" height="335"></span>
+      <div class="j-band-text">
+        <h2 id="about-h">Abi is Seabilwe, off the clock.</h2>
+        <p>This is where I think out loud about the places I map, the conferences I travel to and what I’m still learning. For my professional work, projects and CV, head to the portfolio.</p>
+        <a class="btn btn-cream" href="/">Visit the portfolio</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+</Journal>
