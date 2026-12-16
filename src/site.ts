@@ -2,7 +2,7 @@
 // the project catalogue and the ported page bodies.
 
 export const SITE_URL = 'https://seabilwe.com';
-export const CSS_VERSION = '20261216a';
+export const CSS_VERSION = '20261216b';
 
 export type NavKey = 'home' | 'about' | 'work' | 'lab' | 'gallery' | 'writing' | 'contact' | '';
 
@@ -19,7 +19,7 @@ export const NAV: { key: NavKey; label: string; href: string }[] = [
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 export function footerHtml(): string {
-  const links = NAV.map((n) => `<a href="${n.href}">${esc(n.label)}</a>`).join('') + '<a href="/usage/">Usage</a>';
+  const links = NAV.map((n) => `<a href="${n.href}">${esc(n.label)}</a>`).join('') + '<a href="/where/">Where? journal</a><a href="/usage/">Usage</a>';
   return `<footer>
         <div class="foot">
           <p>&copy; <span data-year>2026</span> Seabilwe P.L. Tilodi<br><a href="/contact/" data-mail="text">Email me</a></p>
