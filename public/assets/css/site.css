@@ -6,35 +6,55 @@
 
 /* ---------- 1. Tokens ---------- */
 :root{
-  /* Colour: taken from printed topographic maps */
-  --paper:#EEF0E6;      /* page background, survey-sheet paper */
-  --paper-2:#E3E7D8;    /* sidebar, panels, hover fills */
-  --sheet:#F6F7F0;      /* inside map frames and form fields */
-  --ink:#23312F;        /* text, primary buttons, markers */
-  --ink-soft:#4E5C58;   /* secondary text */
-  --contour:#A0673A;    /* signature accent: contours, symbols, tools */
-  --contour-deep:#7A4B26; /* accent text on light fills */
-  --water:#2F6F9A;      /* links, focus, annotations */
-  --veld:#6E8B3D;       /* status and success only */
-  --rule:#C9CEBB;       /* hairlines and dividers */
+  /* Colour: the Where? with Abby palette, shared by the portfolio and the journal.
+     Roughly 60% cream, 25% forest, 10% sage, 5% terracotta, charcoal for text. */
+  --forest:#233D35;     /* primary: headings, sidebar, primary buttons */
+  --sage:#A9B39B;       /* decoration and map symbols, never small text on cream */
+  --paper:#F1EEE5;      /* cream page background */
+  --paper-2:#E6E1D3;    /* tinted panels, chips, hover fills */
+  --sheet:#FAF8F3;      /* cards and map frames lifted off the page */
+  --ink:#292D2B;        /* charcoal body text */
+  --ink-soft:#4F5752;   /* secondary text */
+  --heading:var(--forest);
+  --link:var(--forest);
+  --link-hover:#9A5634;
+  --contour:#BD704B;    /* terracotta accent: pins, contours, one highlight per view */
+  --contour-deep:#9A5634; /* terracotta for small text on cream */
+  --water:#2F6F9A;      /* water on maps */
+  --veld:#6E8B3D;       /* vegetation on maps, success */
+  --rule:#DDD8CA;       /* hairlines and dividers */
   --alert:#A33B2B;      /* form errors only */
 
-  /* Tonal surfaces: the same survey-sheet family at different temperatures,
-     so panels can sit apart from each other without new hues */
-  --sand:#F1E6D6;       /* warm panel, pairs with --contour */
-  --sand-2:#E7D5BE;     /* warm fill, highlighted countries */
-  --mist:#DCE8E8;       /* cool panel, pairs with --water */
-  --moss:#E2E9D5;       /* green panel, pairs with --veld */
-  --deep:#1C2A28;       /* dark panel for inverted blocks */
-  --deep-2:#26403C;
+  /* Tonal surfaces */
+  --sand:#E6E1D3;
+  --sand-2:#DCCDB4;
+  --mist:#E2E6DA;
+  --moss:#E2E6DA;
+  --deep:#233D35;
+  --deep-2:#2E4E44;
+
+  /* Sidebar: forest in both themes */
+  --side-bg:#233D35;
+  --side-ink:#F1EEE5;
+  --side-soft:#E4E8DC;
+  --side-label:#A9B39B;
+  --side-hover:rgba(241,238,229,.12);
+
+  /* Logo mark: terracotta contours, forest centre (on cream);
+     light terracotta contours, cream centre (on forest or dark) */
+  --mark-ring:#BD704B;
+  --mark-dot:#233D35;
+  --mark-ring-on-dark:#D98C66;
+  --mark-dot-on-dark:#F1EEE5;
 
   /* Type */
-  --serif:"Alegreya", Georgia, "Times New Roman", serif;
-  --sans:"Alegreya Sans", "Gill Sans", "Segoe UI", system-ui, sans-serif;
+  --serif:"Playfair Display", Georgia, "Times New Roman", serif;
+  --sans:Montserrat, "Segoe UI", system-ui, sans-serif;
+  --name:"Alegreya", Georgia, serif;  /* the name beside the logo mark only */
   --hand:"Kalam", "Comic Neue", cursive;
 
   --step--1:.95rem;
-  --step-0:1.125rem;
+  --step-0:1.02rem;
   --step-1:1.35rem;
   --step-2:clamp(1.6rem,2.4vw,1.9rem);
   --step-3:clamp(1.9rem,3vw,2.4rem);
@@ -45,10 +65,11 @@
   --section:clamp(3rem,6vw,5rem);
   --radius:14px;
   --radius-sm:9px;
-  --radius-lg:26px;
+  --radius-lg:24px;
+  --radius-card:12px;
   --radius-pill:999px;
-  --lift:0 1px 2px rgba(28,42,40,.05),0 10px 30px -18px rgba(28,42,40,.35);
-  --lift-2:0 2px 6px rgba(28,42,40,.06),0 22px 48px -26px rgba(28,42,40,.5);
+  --lift:0 10px 30px -20px rgba(35,61,53,.4);
+  --lift-2:0 2px 6px rgba(35,61,53,.06),0 22px 48px -26px rgba(35,61,53,.5);
   --ease:cubic-bezier(.22,.61,.36,1);
   --measure:38em;
   --sidebar:270px;
@@ -68,23 +89,30 @@
 :root{color-scheme:light}
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --paper:#141C1B;
-  --paper-2:#19231F;
-  --sheet:#1F2A28;
-  --ink:#E7EBE1;
-  --ink-soft:#A9B4AB;
-  --contour:#D39A68;
-  --contour-deep:#E2B083;
+  --paper:#121B18;
+  --paper-2:#1C2924;
+  --sheet:#1A2622;
+  --ink:#E9E6DD;
+  --ink-soft:#AFB8AD;
+  --heading:#F1EEE5;
+  --link:#CFD8C2;
+  --link-hover:#E3A584;
+  --contour:#D98C66;
+  --contour-deep:#E3A584;
   --water:#8CBEE0;
   --veld:#9DBA6A;
-  --rule:#34423F;
+  --rule:#2C3B35;
   --alert:#E58B7A;
-  --sand:#2A2722;
-  --sand-2:#3D3529;
-  --mist:#1C2A2E;
-  --moss:#202A21;
-  --deep:#0E1514;
-  --deep-2:#1B2E2B;
+  --sand:#24302B;
+  --sand-2:#3A3328;
+  --mist:#1E2B26;
+  --moss:#1E2B26;
+  --deep:#0C1411;
+  --deep-2:#1B2E27;
+  --side-bg:#1A2B25;
+  --side-hover:rgba(241,238,229,.08);
+  --mark-ring:#D98C66;
+  --mark-dot:#F1EEE5;
   --lift:0 1px 2px rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.85);
   --lift-2:0 2px 6px rgba(0,0,0,.35),0 22px 48px -26px rgba(0,0,0,.9);
 }
@@ -701,8 +729,8 @@ footer{border-top:1px solid var(--rule);padding:2.5rem 0 3rem;font-size:1rem;col
 
 /* Logo mark drawn inline so it follows the theme */
 .mark-svg{display:block}
-.mark-svg g{stroke:var(--contour)}
-.mark-svg circle{fill:var(--ink)}
+.mark-svg g{stroke:var(--mark-ring)}
+.mark-svg circle{fill:var(--mark-dot)}
 .sidebar-mark .mark-svg{width:64px;height:64px}
 .lockup .mark-svg{width:36px;height:36px;flex:none}
 .topbar:has(details[open]) .lockup .mark-svg{width:42px;height:42px}
@@ -716,3 +744,76 @@ footer{border-top:1px solid var(--rule);padding:2.5rem 0 3rem;font-size:1rem;col
 [data-theme="dark"] .theme-toggle .moon{display:block}
 .topbar .theme-toggle{width:44px;height:44px;margin:0 0 0 auto;border:1px solid var(--rule);background:var(--paper)}
 .topbar-row .theme-toggle+details{margin-left:.5rem}
+
+
+/* =========================================================
+   Where? with Abby look (Dec 2026)
+   Cream page, forest sidebar, Playfair Display headings over
+   Montserrat, terracotta as the one accent. Soft shadows, no outlines.
+   ========================================================= */
+a{color:var(--link)}
+a:hover{color:var(--link-hover)}
+:focus-visible{outline-color:var(--contour)}
+h1,h2,h3,h4{color:var(--heading);font-weight:600;letter-spacing:-.005em}
+h1{font-weight:700;line-height:1.05}
+.lede{font-size:clamp(1.08rem,1.5vw,1.2rem);line-height:1.65}
+
+/* Forest sidebar */
+.sidebar{background:var(--side-bg);color:var(--side-ink);border-right:0}
+.sidebar .mark-svg g{stroke:var(--mark-ring-on-dark)}
+.sidebar .mark-svg circle{fill:var(--mark-dot-on-dark)}
+.sidebar .who h2{font-family:var(--name);font-weight:500;color:var(--side-ink);font-size:1.65rem}
+.sidebar .who-words{font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;gap:.15rem .5rem}
+.sidebar .who-words span,.sidebar .who-words span:nth-of-type(n){color:var(--side-label)!important}
+.sidebar .who-words i{color:var(--side-label)}
+.sidebar .nav a{color:var(--side-ink);font-size:.95rem;font-weight:500;padding:.6rem .85rem;border-radius:10px}
+.sidebar .nav a::before{display:none}
+.sidebar .nav a:hover{background:var(--side-hover);color:var(--side-ink)}
+.sidebar .nav a[aria-current="page"]{background:var(--side-hover);font-weight:600}
+.sidebar .status{color:var(--side-soft);font-size:.85rem}
+.sidebar .social a,.sidebar .theme-toggle{color:var(--side-soft)}
+.sidebar .social a:hover,.sidebar .theme-toggle:hover{color:#E3C2A8;background:var(--side-hover)}
+.lockup span{font-family:var(--name)}
+
+/* Phone top bar stays cream */
+@media (max-width:860px){
+  .topbar{background:var(--paper)}
+  .topbar details summary{border:0;background:var(--paper-2)}
+  .topbar .theme-toggle{border:0;background:var(--paper-2)}
+}
+
+/* Buttons: 12px corners, forest fill or a soft forest tint */
+.btn{border-radius:var(--radius-card);font-weight:600;font-size:.95rem;padding:.85rem 1.5rem;border:0}
+.btn-solid{background:var(--forest);color:#F1EEE5}
+.btn-solid:hover{background:#2E4E44;color:#F1EEE5}
+.btn-line{background:rgba(35,61,53,.08);color:var(--forest)}
+.btn-line:hover{background:rgba(35,61,53,.14);color:var(--forest)}
+[data-theme="dark"] .btn-solid{background:#F1EEE5;color:#233D35}
+[data-theme="dark"] .btn-solid:hover{background:#E4E8DC;color:#233D35}
+[data-theme="dark"] .btn-line{background:rgba(241,238,229,.1);color:var(--ink)}
+[data-theme="dark"] .btn-line:hover{background:rgba(241,238,229,.16);color:var(--ink)}
+
+/* Hero chips: one tint, a coloured dot each */
+.roles li,.roles li[data-tone]{background:var(--paper-2);font-size:.85rem;padding:.45rem .95rem}
+.roles li::before{width:8px;height:8px;border-radius:50%;transform:none;background:var(--ink)}
+.roles li[data-tone="brown"]::before{background:var(--contour)}
+.roles li[data-tone="green"]::before{background:var(--forest)}
+.roles li[data-tone="blue"]::before{background:#7E8A6E}
+[data-theme="dark"] .roles li[data-tone="green"]::before{background:var(--sage)}
+
+/* Cards: one card colour with a soft shadow */
+.skill,.skill:nth-child(n),.project,.project:nth-child(n){background:var(--sheet);border-radius:var(--radius-card);box-shadow:var(--lift)}
+.skill h3,.project h3{font-size:1.3rem}
+.project h3 a{color:var(--heading);background-image:linear-gradient(var(--contour),var(--contour))}
+.project:hover h3 a,.talk-card:hover h3 a{color:var(--contour-deep)}
+.talk-body h3 a{background-image:linear-gradient(var(--contour),var(--contour))}
+.tools{color:var(--ink-soft);font-style:normal;font-size:.8rem}
+.sheet{border:0;border-radius:var(--radius-lg)}
+.map-card-go,.case-more{color:var(--link)}
+.social a:hover,.foot nav a:hover,.post h3 a:hover{color:var(--link-hover)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--contour);box-shadow:0 0 0 3px rgba(189,112,75,.18)}
+
+/* Section labels in terracotta, small capitals */
+.eyebrow,.kicker{font-family:var(--sans);font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--contour-deep)}
+.lab-filter[aria-label="Type"] button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#F1EEE5}
+[data-theme="dark"] .lab-filter[aria-label="Type"] button[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:#121B18!important}
