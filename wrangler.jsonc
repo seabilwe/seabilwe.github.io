@@ -47,7 +47,12 @@
   "ratelimits": [
     { "name": "WRITE_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }
   ],
-  // The comment inbox only opens behind Cloudflare Access. Fill these in once
-  // Access protects /where/inbox/ and /api/admin/ (team domain and the app's AUD tag).
-  "vars": { "ACCESS_TEAM_DOMAIN": "", "ACCESS_AUD": "" }
+  // The comment inbox only opens behind Cloudflare Access: the "Where? journal
+  // inbox" application protects /where/inbox and /api/admin on seabilwe.com and
+  // lets in only Seabilwe's email (a one-time code). These say which Access
+  // team and application to trust.
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "seabilwe.cloudflareaccess.com",
+    "ACCESS_AUD": "1869595dc44d331c386756a90a7ac39d1db735bec4d4e16949b485a66e2e67c2"
+  }
 }
