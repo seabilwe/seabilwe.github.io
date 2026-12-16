@@ -1081,3 +1081,12 @@ body.journal{display:block}
 [data-theme="dark"] .btn-warm,[data-theme="dark"] .btn-warm:hover{color:#1A2622}
 [data-theme="dark"] .btn-warm{background:var(--contour)}
 [data-theme="dark"] .btn-warm:hover{background:#E3A584}
+/* Journal "Abi is Seabilwe" band: logo, words and Instagram posts in one row */
+.j-band{flex-wrap:nowrap;gap:2.5rem;padding:2.25rem 2.5rem!important}
+.j-band-mark img{width:180px}
+.j-band-text{flex:1 1 auto;min-width:0;gap:.85rem}
+.j-band h2{font-size:clamp(1.45rem,2.3vw,1.85rem)}
+.j-band p{font-size:.98rem;line-height:1.6}
+.j-band .btn{padding:.7rem 1.15rem;font-size:.9rem}
+.j-ig{flex:0 0 250px;max-width:250px;gap:5px}
+@media (max-width:1000px){.j-band{flex-wrap:wrap}.j-band-text{flex-basis:300px}.j-ig{flex:1 1 100%;max-width:340px}}
